@@ -22,8 +22,8 @@ test('real public HTML artifacts stay within output and exclude private data', a
     await cp('public/llms.txt', join(directory, 'llms.txt'));
     const pages = [...publicPages.map(page => renderPage(page.path)), renderPage('/404')];
     const input = { outputDirectory: directory, template, pages, cname: 'seoharo.kro.kr' };
-    assert.deepEqual(await writeSiteArtifacts(input), { pages: 18, aliases: 12, notFound: 1 });
-    assert.deepEqual(await verifySeoBuild(directory), { pages: 18, aliases: 12, notFound: 1, sitemapUrls: 18 });
+    assert.deepEqual(await writeSiteArtifacts(input), { pages: 19, aliases: 12, notFound: 1 });
+    assert.deepEqual(await verifySeoBuild(directory), { pages: 19, aliases: 12, notFound: 1, sitemapUrls: 19 });
     const stalePreview = join(directory, 'assets/previews/retired-screen-preview.webp');
     await cp('public/assets/previews/designgraphy-home-preview.webp', stalePreview);
     await assert.rejects(verifySeoBuild(directory), /Unexpected preview asset/);
@@ -63,7 +63,7 @@ test('real public HTML artifacts stay within output and exclude private data', a
     assert.match(await readFile(join(directory, 'contact/index.html'), 'utf8'), /mailto:seoharo0111@gmail.com/);
     const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
     assert.ok(sitemap.includes('https://seoharo.kro.kr/portfolio/company-work/'));
-    assert.equal((sitemap.match(/<lastmod>/g) ?? []).length, 18);
+    assert.equal((sitemap.match(/<lastmod>/g) ?? []).length, 19);
     assert.ok(!sitemap.includes('/career/group/'));
     for (const path of ['/../../escape', '/%2e%2e/escape', '//evil.example/x', '/x\\y']) assert.throws(() => getHtmlOutputPath(directory, path));
     assert.throws(() => readPngDimensions(Buffer.alloc(24)));

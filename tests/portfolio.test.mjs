@@ -348,7 +348,7 @@ test('header uses the personal logo lockup and highlights Portfolio on detail ro
 test('the shared navigation keeps the same dark identity across every tab', () => {
   const header = readFileSync(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(header, /isAboutSurface/);
-  assert.match(header, /bg-\[color:var\(--site-surface\)\]\/95 text-\[var\(--ink\)\]/);
+  assert.match(header, /bg-\[#090a0c\]\/95 text-white/);
   assert.match(header, /t\('서주원', 'Seo Juwon'\)/);
 });
 
@@ -420,14 +420,16 @@ test('SPA navigation scrolls to same-page and cross-page search anchors', () => 
   assert.match(router, /history\.pushState/);
 });
 
-test('header wordmark uses the personal logo and the approved Creative entrepreneur descriptor', () => {
+test('header logo opens its history while the name returns home', () => {
   const header = readFileSync(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
   assert.match(header, /t\('서주원', 'Seo Juwon'\)/);
   assert.match(header, /aria-label=\{t\('서주원 소개', 'Seo Juwon About'\)\}/);
   assert.match(header, /juwon-mark\.svg/);
   assert.match(header, /className="sj-header-mark/);
+  assert.match(header, /to="\/brand-history"[\s\S]*?aria-label=\{t\('서피 로고 변천 보기'/);
+  assert.match(header, /to="\/" onClick=\{handleNavClick\} aria-label=\{t\('서주원 소개'/);
   assert.doesNotMatch(header, /bg-\[#eef1f6\]|rounded-\[.*\] bg-/);
-  assert.match(header, /창업가/);
+  assert.match(header, /Entrepreneur/);
   assert.doesNotMatch(header, /t\('작업 기록', 'Work archive'\)/);
 });
 
@@ -463,7 +465,8 @@ test('about introduces the person without former affiliations, community metrics
   assert.match(JSON.stringify(aboutDisciplines), /SNS 마케팅/);
   assert.match(JSON.stringify(aboutDisciplines), /팀 리딩/);
   assert.equal(aboutPrinciple.ko, '생각을 시도하고, 현실로 만듭니다.');
-  assert.match(about, /bg-\[var\(--site-surface\)\]/);
+  assert.match(about, /bg-black/);
+  assert.match(about, /<AboutWorkPreview\s*\/>/);
   const copy = JSON.stringify({ aboutIntro, aboutHeroIntro, aboutDisciplines, aboutGrowth, aboutPrinciple, aboutCapabilities });
   assert.doesNotMatch(copy, /룩세렛|LUXERET|RoFolder|Limited|로블갤러리|전 직장|전직|양도|중학생|middle school|1,200\+|30\+|8\+/i);
   assert.doesNotMatch(about, /<Communities|operatedVentures|venture\.members|경력과 역할|전 직장|LUXERET/);

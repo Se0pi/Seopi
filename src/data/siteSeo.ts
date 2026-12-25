@@ -38,11 +38,13 @@ export function getPageMetadata(pathname: string, language: Locale): PageMetadat
     '/portfolio': '서주원의 프로필과 프로젝트 포트폴리오입니다. Nully AI, 진행 중인 디자인그래피, Design Pick의 작업 화면과 기획 의도, 맡은 역할과 확인된 범위를 살펴볼 수 있습니다.',
     '/contact': '서주원의 작업에 관한 질문과 생각, 경험을 나누는 연락 페이지입니다. Email, GitHub, LinkedIn으로 연결됩니다.',
     '/career': '회사 업무, 프리랜서 디자인, 사업 운영, 동아리 활동에서 서주원이 맡았던 역할과 배운 점을 분야별로 확인합니다.',
+    '/brand-history': '서주원의 로고 변천을 기록한 페이지입니다. 서하루 시절 사용한 캐릭터와 직접 만든 첫 로고 Seoharo, 현재의 Seopi를 구분해 소개합니다.',
   } : {
     '/': 'Seo Juwon (Seopi) is an aspiring entrepreneur. Explore projects including Nully AI in development, the ongoing Designgraphy archive and Design Pick, with their current status and confirmed scope.',
     '/portfolio': 'Explore Seo Juwon’s profile and projects: Nully AI, the ongoing Designgraphy reference archive, and Design Pick. Each entry explains its purpose, planning decisions and confirmed scope.',
     '/contact': 'Exchange ideas, experiences or questions about Seo Juwon’s work through Email, GitHub or LinkedIn.',
     '/career': 'Explore Seo Juwon’s roles and learning across company work, freelance design, business operations and club activities.',
+    '/brand-history': 'A record of Seo Juwon’s logo history, distinguishing a character used during the 서하루 period, the first self-made Seoharo logo, and the current Seopi identity.',
   })[path] ?? (career?.slug === 'freelance-design'
     ? (language === 'ko' ? '서주원의 프리랜서 디자인 작업을 정리했습니다. 작업별 목표와 디자인 선택, 전달한 결과물의 범위를 확인할 수 있습니다.' : 'Explore Seo Juwon’s freelance design work, including the goals, design decisions and scope of each delivered project.')
     : career?.slug === 'function-factory'

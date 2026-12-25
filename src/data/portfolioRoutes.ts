@@ -9,7 +9,7 @@ export const primaryNavigation = [
 ] as const;
 
 export type PortfolioRoute =
-  | { page: 'about' | 'contact' | 'missing' }
+  | { page: 'about' | 'brand-history' | 'contact' | 'missing' }
   | { page: 'career'; group?: CareerGroupId }
   | { page: 'career-detail'; slug: string }
   | { page: 'work'; category: WorkCategory | 'all' | 'club'; focusSection?: 'experience' }
@@ -28,6 +28,7 @@ export function getPortfolioRoute(path: string): PortfolioRoute {
   const normalized = normalizeAppPath(path);
   if (!normalized) return { page: 'missing' };
   if (normalized === '/' || normalized === '/about') return { page: 'about' };
+  if (normalized === '/brand-history') return { page: 'brand-history' };
   const careerGroupMatch = normalized.match(/^\/career\/group\/(company|freelance|business|club)$/);
   if (careerGroupMatch) return { page: 'career', group: careerGroupMatch[1] as CareerGroupId };
   if (normalized === '/career') return { page: 'career' };
@@ -49,6 +50,7 @@ export function getPortfolioRoute(path: string): PortfolioRoute {
 export function getPrimaryNavigationPath(path: string): string | null {
   const route = getPortfolioRoute(path);
   if (route.page === 'about') return '/';
+  if (route.page === 'brand-history') return null;
   if (route.page === 'contact') return '/contact';
   if (route.page === 'work' || route.page === 'career' || route.page === 'career-detail' || route.page === 'project') return '/portfolio';
   return null;
@@ -68,8 +70,8 @@ function getScreen(href: string | null | undefined) {
     const entry = careerEntries.find(item => route.page === 'career-detail' ? item.slug === route.slug : item.group === route.group);
     return entry ? { key: `career:${entry.slug}`, name: entry.title, path, secondary: true } : null;
   }
-  const names = { about: { ko: '소개', en: 'About' }, work: { ko: '포트폴리오', en: 'Portfolio' }, contact: { ko: '연락', en: 'Contact' }, career: { ko: '경력 목록', en: 'Career' } };
-  return { key: route.page, name: names[route.page], path, secondary: route.page === 'career' };
+  const names = { about: { ko: '소개', en: 'About' }, 'brand-history': { ko: '로고 변천', en: 'Logo history' }, work: { ko: '포트폴리오', en: 'Portfolio' }, contact: { ko: '연락', en: 'Contact' }, career: { ko: '경력 목록', en: 'Career' } };
+  return { key: route.page, name: names[route.page], path, secondary: route.page === 'career' || route.page === 'brand-history' };
 }
 
 export function getNavigationScreenKey(href: string) {
@@ -85,7 +87,7 @@ export function getReturnDestination(currentPath: string, previousHref: string |
   const screen = getScreen(currentPath);
   if (!screen?.secondary) return null;
   const previous = getScreen(previousHref);
-  const fallback = screen.key === 'career' || screen.key.startsWith('project:') || screen.key === 'career:company-work' ? '/portfolio' : '/career';
+  const fallback = screen.key === 'career' || screen.key.startsWith('project:') || screen.key === 'career:company-work' ? '/portfolio' : screen.key === 'brand-history' ? '/' : '/career';
   const href = previous && previous.key !== screen.key ? previousHref! : fallback;
   const name = getScreen(href)!.name[language];
   const ending = name.charCodeAt(name.length - 1) - 0xac00;

@@ -87,7 +87,7 @@ test('both sharing images are real, lightweight 1200 by 630 PNG assets', async (
   }
 });
 
-test('Seopi brand assets include a small-detail favicon, touch icon and ordered history artwork', async () => {
+test('Seopi brand assets include a small-detail favicon, touch icon and corrected logo history', async () => {
   const favicon = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
   assert.doesNotMatch(favicon, /opacity="0\.64"/);
   assert.match(favicon, /stroke-width="2\.4"/);
@@ -99,6 +99,9 @@ test('Seopi brand assets include a small-detail favicon, touch icon and ordered 
   assert.deepEqual(readPngDimensions(appleIcon), { width: 180, height: 180 });
   const history = await readFile(new URL('../src/components/BrandHistory.tsx', import.meta.url), 'utf8');
   assert.ok(history.indexOf("name: '서하루'") < history.indexOf("name: 'Seoharo'") && history.indexOf("name: 'Seoharo'") < history.indexOf("name: 'Seopi'"));
+  assert.match(history, /직접 만든 첫 로고입니다/);
+  assert.match(history, /직접 만든 캐릭터는 아닙니다/);
+  assert.match(history, /<h1 id="brand-history-heading"/);
   for (const file of ['brand-history-01.webp', 'brand-history-02.webp', 'brand-history-03.webp']) {
     assert.ok((await readFile(new URL(`../public/assets/${file}`, import.meta.url))).length < 100_000);
   }

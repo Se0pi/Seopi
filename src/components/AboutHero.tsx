@@ -19,14 +19,14 @@ export default function AboutHero() {
   ];
 
   return (
-    <section id="about" tabIndex={-1} className="about-original-hero relative flex min-h-[min(680px,calc(100svh-3.5rem))] items-center overflow-hidden border-b border-[var(--line)] bg-[var(--site-surface)] px-4 pb-16 pt-20 sm:px-6 sm:pb-18 sm:pt-24 lg:px-8">
+    <section id="about" tabIndex={-1} className="about-original-hero relative flex min-h-svh items-center overflow-hidden border-b border-zinc-900 bg-black px-4 pb-24 pt-28 sm:px-6 sm:pb-28 sm:pt-40 lg:px-8">
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-[1.5fr_1fr]">
           <AboutReveal className="space-y-6 text-left sm:text-center lg:text-left">
             <p className="flex items-center justify-start gap-2 text-xs font-semibold text-zinc-400 sm:justify-center lg:justify-start">
               {t('소개', 'Introduction')} <span className="h-px w-4 bg-zinc-800" aria-hidden="true" />
             </p>
-            <h1 className="text-[40px] font-extrabold leading-[1.1] text-[var(--ink)] sm:text-6xl lg:text-7xl">서주원</h1>
+            <h1 className="text-[40px] font-extrabold leading-[1.1] text-white sm:text-6xl lg:text-7xl">Seopi</h1>
             <p id="about-identity" className="mx-auto max-w-xl text-[15px] font-normal leading-7 text-zinc-300 lg:mx-0">{aboutHeroIntro[language]}</p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
               <Link to="/portfolio#projects" className="about-original-primary inline-flex min-h-12 w-full items-center justify-center rounded-full px-8 py-3.5 text-sm font-bold text-white sm:w-auto">{t('포트폴리오 보기', 'Explore the portfolio')}</Link>
@@ -53,7 +53,7 @@ export default function AboutHero() {
           <AboutReveal delay={0.12} className="py-4 sm:py-8 lg:py-10" aria-label={t('프로필과 연락처', 'Profile and contact information')}>
             <div className="space-y-8">
               <h2 className="text-2xl font-bold text-white">{t('서주원', 'Seo Juwon')}</h2>
-              <p className="text-sm font-medium leading-6 text-[var(--body-copy)]">{t('창업가', 'Entrepreneur')}</p>
+              <p className="text-sm font-medium leading-6 text-zinc-300">Entrepreneur</p>
               <dl className="grid grid-cols-1 gap-x-8 gap-y-6 text-zinc-300 sm:grid-cols-2">
                 {channels.map((channel) => {
                   const external = channel.id !== 'email';

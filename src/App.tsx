@@ -9,6 +9,7 @@ import About from './components/About';
 import PortfolioPage from './components/PortfolioPage';
 import ContactPage from './components/ContactPage';
 import CareerPage from './components/CareerPage';
+import BrandHistory from './components/BrandHistory';
 import Footer from './components/Footer';
 import { MissingPage, ProjectDetail } from './components/portfolio/WorkPages';
 import { careerEntries, selectedWorks, type Locale } from './data/portfolioContent';
@@ -36,6 +37,7 @@ function Portfolio() {
   }, [currentPath, language]);
 
   const isAbout = route.page === 'about';
+  const isBrandHistory = route.page === 'brand-history';
   const isPortfolio = route.page === 'work';
   const isCareer = route.page === 'career' || route.page === 'career-detail';
   const fromWorkTab = route.page === 'career-detail' && route.slug === 'company-work';
@@ -59,6 +61,7 @@ function Portfolio() {
               transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               {isAbout && <About />}
+              {isBrandHistory && <BrandHistory />}
               {isPortfolio && <PortfolioPage focusSection={route.page === 'work' ? route.focusSection : undefined} />}
               {project && <ProjectDetail slug={project.slug} />}
               {isCareer && !isNotFound && <CareerPage slug={route.page === 'career-detail' ? route.slug : undefined} initialGroup={route.page === 'career' ? route.group : undefined} fromWorkTab={fromWorkTab} />}
@@ -68,7 +71,7 @@ function Portfolio() {
           </AnimatePresence>
         </main>
       </div>
-      <Footer originalAbout={isAbout || route.page === 'contact'} />
+      <Footer originalAbout={isAbout || isBrandHistory || route.page === 'contact'} />
     </div>
   );
 }

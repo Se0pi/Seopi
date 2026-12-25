@@ -3,7 +3,7 @@ import { selectedWorks, careerEntries } from './portfolioContent.ts';
 
 export type PublicPage = { path: string; canonicalPath: string; indexable: boolean };
 const canonicalPaths = [
-  '/', '/portfolio/', '/contact/', '/career/',
+  '/', '/portfolio/', '/contact/', '/career/', '/brand-history/',
   ...selectedWorks.map(work => `/portfolio/${work.slug}/`),
   ...careerEntries.map(entry => entry.slug === 'company-work' ? '/portfolio/company-work/' : `/career/${entry.slug}/`),
 ];
