@@ -74,7 +74,7 @@ export default function PortfolioPage({ focusSection }: { focusSection?: 'experi
   }, [focusSection]);
 
   return (
-    <div className="min-h-screen bg-[#f3f2ef] pt-[56px] text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--site-surface)] pt-[56px] text-[var(--ink)]">
       <div className="mx-auto max-w-[1128px] px-3 py-5 sm:px-5 sm:py-7">
         <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)]">
           <div className="min-w-0 space-y-3">
@@ -91,22 +91,10 @@ export default function PortfolioPage({ focusSection }: { focusSection?: 'experi
                   <h1 id="profile-heading" className="mt-1 text-2xl font-bold leading-tight text-[var(--ink)] sm:text-3xl">
                     {t('서주원', 'Seo Juwon')}
                   </h1>
-                  <p className="mt-2 text-sm font-semibold leading-6 text-[var(--body-copy)] sm:text-base">{t('브랜드 디자이너 · 마케터 · 개발자', 'Brand Designer · Marketer · Developer')}</p>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-[var(--body-copy)] sm:text-base">{t('창업가', 'Entrepreneur')}</p>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--body-copy)] sm:text-base">
                     {profile.summary[language]}
                   </p>
-                  <nav className="mt-4 flex flex-wrap gap-2" aria-label={t('프로필 바로가기', 'Profile shortcuts')}>
-                    {[
-                      ['#about', t('소개', 'About')],
-                      ['#experience', t('경력', 'Experience')],
-                      ['#projects', t('프로젝트', 'Projects')],
-                      ['#skills', t('역량', 'Skills')],
-                    ].map(([href, label]) => (
-                      <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-[#d6dce5] px-3.5 text-sm font-semibold text-[var(--body-copy)] transition-colors hover:border-[var(--brand-accent)] hover:text-[var(--brand-accent)] focus-visible:outline-2 focus-visible:outline-[var(--brand-accent)] focus-visible:outline-offset-2">
-                        {label}
-                      </a>
-                    ))}
-                  </nav>
                 </div>
               </div>
             </section>
@@ -290,18 +278,6 @@ export default function PortfolioPage({ focusSection }: { focusSection?: 'experi
           </div>
 
           <aside className="space-y-3 lg:sticky lg:top-[76px]">
-            <nav className="hidden rounded-xl border border-[#d6dce5] bg-white px-4 py-5 sm:px-5 lg:block" aria-label={t('프로필 내 이동', 'Profile sections')}>
-              <h2 className="text-base font-bold text-[var(--ink)]">{t('이 페이지에서 보기', 'On this page')}</h2>
-              <ul className="mt-2 divide-y divide-[#e7eaf0]">
-                {[
-                  ['#about', t('소개', 'About')],
-                  ['#experience', t('경력', 'Experience')],
-                  ['#projects', t('프로젝트', 'Projects')],
-                  ['#skills', t('역량', 'Skills')],
-                ].map(([href, label]) => <li key={href}><a href={href} className="flex min-h-11 items-center text-sm font-medium text-[var(--body-copy)] hover:text-[var(--brand-accent)] focus-visible:outline-2 focus-visible:outline-[var(--brand-accent)]">{label}</a></li>)}
-              </ul>
-            </nav>
-
             <section id="skills" tabIndex={-1} className="scroll-mt-20 rounded-xl border border-[#d6dce5] bg-white px-4 py-5 sm:px-5" aria-labelledby="skills-heading">
               <h2 id="skills-heading" className="text-base font-bold text-[var(--ink)]">{t('역량', 'Skills')}</h2>
               <div className="mt-3 space-y-4">

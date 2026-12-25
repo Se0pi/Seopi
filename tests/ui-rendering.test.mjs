@@ -33,15 +33,13 @@ test('the home reading flow ends with public work previews and a direct portfoli
     const main = renderPage('/', language);
     const preview = main.match(/<section\b[^>]*id="about-work"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.ok(preview, 'Reading the home page should lead to work before the footer');
-    assert.ok(main.indexOf('id="about-work"') > main.indexOf('id="about-skills"'));
+    assert.ok(main.indexOf('id="about-work"') > main.indexOf('id="about"'));
     assert.match(preview, /href="\/portfolio#projects"/);
-    assert.match(main, language === 'ko' ? /서주원\(Seoharo\)입니다/ : /Seo Juwon \(Seoharo\)/);
-    for (const slug of ['formulazip', 'k-00']) assert.match(preview, new RegExp(`href="/portfolio/${slug}/"`));
-    for (const slug of ['one-to-z', 'designgraphy']) {
+    assert.match(main, language === 'ko' ? /서주원입니다/ : /I’m Seo Juwon\./);
+    for (const slug of ['nully-ai', 'designgraphy', 'design-pick']) {
       assert.match(preview, new RegExp(`href="/portfolio/${slug}"`));
-      assert.match(preview, new RegExp(`src="/assets/previews/${slug}-[^" ]+\\.webp"`));
     }
-    assert.match(preview, language === 'ko' ? /시안/ : /prototype/i);
+    assert.match(preview, language === 'ko' ? /프로토타입/ : /prototype/i);
     assert.doesNotMatch(renderPage('/contact', language), /id="about-work"/);
   }
 });

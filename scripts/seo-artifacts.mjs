@@ -23,7 +23,7 @@ export function readPngDimensions(buffer) {
 }
 export async function readSharingImage(outputDirectory, metadata) {
   const url = new URL(metadata.imageUrl);
-  if (url.origin !== SITE_ORIGIN || url.search || url.hash || !/^\/assets\/share\/seoharo-(?:ko|en)-v1\.png$/.test(url.pathname)) throw new Error('Invalid sharing image');
+  if (url.origin !== SITE_ORIGIN || url.search || url.hash || !/^\/assets\/share\/seopi-(?:ko|en)-v1\.png$/.test(url.pathname)) throw new Error('Invalid sharing image');
   const root = resolve(outputDirectory);
   const target = resolve(root, url.pathname.slice(1));
   await rejectSymlinkAncestors(root, target);
@@ -34,7 +34,7 @@ export async function readSharingImage(outputDirectory, metadata) {
 }
 export function makeSitemap() {
   const urls = publicPages.filter(page => page.indexable).map(page => {
-    const lastModified = page.path === '/' ? `<lastmod>${aboutContentUpdatedOn}</lastmod>` : '';
+    const lastModified = `<lastmod>${aboutContentUpdatedOn}</lastmod>`;
     return `  <url><loc>${toCanonicalUrl(page.path)}</loc>${lastModified}</url>`;
   });
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n';

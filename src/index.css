@@ -17,6 +17,7 @@
     --body-copy: var(--grey700);
     --muted-copy: var(--grey600);
     --line: var(--grey200);
+    --site-surface: #f5f4f0;
     --toss-blue: var(--blue700);
     --toss-blue-hover: var(--blue800);
     --toss-bg-card: #ffffff;
@@ -34,12 +35,12 @@
     --career-status-ink: var(--blue800);
   }
 
-  html { position: relative; scroll-behavior: smooth; background-color: #ffffff; }
+  html { position: relative; scroll-behavior: smooth; background-color: var(--site-surface); }
   body {
     min-height: 100vh;
     margin: 0;
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #ffffff;
+    background-color: var(--site-surface);
     color: var(--ink);
     position: relative;
     overflow-x: hidden;
@@ -64,7 +65,7 @@
   .toss-blue-btn { background: var(--toss-blue); color: #ffffff; font-weight: 600; transition: background-color 0.2s ease; }
   .toss-blue-btn:hover { background: var(--toss-blue-hover); }
   .notion-card { border: 1px solid var(--line); border-radius: 16px; background: #ffffff; padding: 2rem; box-shadow: 0 8px 24px rgba(32, 43, 60, 0.05); }
-  #hero h1 { position: relative; z-index: 1; color: #fff; }
+  #hero h1 { position: relative; z-index: 1; color: var(--ink); }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: var(--grey50); }
   ::-webkit-scrollbar-thumb { background: var(--grey300); border-radius: 3px; }

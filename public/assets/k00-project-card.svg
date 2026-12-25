@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">K-00 · 국민공공</title>
+  <desc id="desc">필요한 공공서비스를 찾도록 돕는 안내 프로젝트</desc>
+  <rect width="1200" height="675" fill="#f5f4f0"/>
+  <path d="M0 0h18v675H0z" fill="#0145f2"/>
+  <text x="86" y="232" fill="#1b2638" font-family="Pretendard, Arial, sans-serif" font-size="34" font-weight="650">공공서비스 안내</text>
+  <text x="78" y="410" fill="#1b2638" font-family="Pretendard, Arial, sans-serif" font-size="146" font-weight="760" letter-spacing="-9">K-00</text>
+  <text x="88" y="483" fill="#5b6575" font-family="Pretendard, Arial, sans-serif" font-size="30" font-weight="500">국민공공</text>
+  <path d="M865 330c42-53 81-79 118-79 64 0 115 50 115 113S1047 477 983 477c-39 0-73-19-95-49l-69-98h-95" fill="none" stroke="#0145f2" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"/>
+</svg>

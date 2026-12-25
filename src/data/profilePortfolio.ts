@@ -141,11 +141,11 @@ export const profilePortfolioItems: ProfilePortfolioItem[] = [
     logo: '/assets/cokform-logo.png',
     subtitle: { ko: '한국어 신청·접수 폼 만들기', en: 'A Korean sign-up and registration form builder' },
     description: {
-      ko: '행사·교육·커뮤니티 신청 폼을 만들고 질문·동의·마감 조건을 설정할 수 있는 웹 서비스입니다.',
-      en: 'A web service for creating event, education, and community forms with configurable questions, consent, and deadlines.',
+      ko: '행사·교육 신청 폼을 만드는 웹 프로젝트입니다. 사업은 중단했으며 현재 운영하지 않는 기록으로 보관합니다.',
+      en: 'A project for creating event and education forms. The business was discontinued and is kept here as an archived record.',
     },
     tags: [{ ko: '신청 폼', en: 'Forms' }, { ko: '업무 도구', en: 'Productivity' }, { ko: '웹 서비스', en: 'Web service' }],
-    href: 'https://cokform.pages.dev/',
+    href: undefined,
     status: { ko: '사업 중단', en: 'Business stopped' },
   },
   {
@@ -167,7 +167,7 @@ export const profilePortfolioItems: ProfilePortfolioItem[] = [
     kind: 'experience',
     category: 'operations',
     title: { ko: '로블갤러리', en: 'Roblox Gallery' },
-    logo: '/assets/roblox-gallery-logo.png',
+    logo: '/assets/roblox-gallery-logo.webp',
     subtitle: { ko: '로블록스 유저 제작 에셋 무료 배포 서버', en: 'Free distribution server for user-made Roblox assets' },
     description: {
       ko: '로블록스 이용자가 만든 에셋을 무료로 배포하는 서버를 운영했습니다. 운영 당시 800명 규모였으며, 이전 운영 경험입니다.',

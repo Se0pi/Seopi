@@ -40,9 +40,8 @@ test('every footer offers named icon links to the approved contact destinations 
         assert.match(unchangedContent, language === 'ko' ? /오픈소스 라이선스/ : /Open-source licenses/);
         assert.match(unchangedContent, /©/);
         if (path === '/' || path === '/contact') {
-          for (const [, href] of destinations) {
-            assert.ok(unchangedContent.includes(`href="${href}"`), `${path}: keep the existing text contact list`);
-          }
+          assert.doesNotMatch(unchangedContent, /href="(?:mailto:seoharo0111@gmail\.com|https:\/\/github\.com\/haroseo|https:\/\/www\.linkedin\.com\/in\/seoharo\/)"/,
+            `${path}: keep one footer contact set, the named icon links`);
         }
       }
     }

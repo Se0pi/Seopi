@@ -1,19 +1,19 @@
 import type { Copy } from './portfolioContent';
 
 export const aboutHeroIntro: Copy = {
-  ko: '서주원(Seoharo)입니다. 브랜드 디자인, 마케팅, 웹 개발을 하며 아이디어를 실제 화면과 서비스로 만듭니다. 생각을 말과 글로 정리하고, 직접 만들며 개선합니다.',
-  en: 'I’m Seo Juwon (Seoharo). I work across brand design, marketing, and web development to turn ideas into usable interfaces and services. I clarify ideas through writing and conversation, then build and improve them.',
+  ko: '서주원입니다. 창업가를 지향하며, 기획한 아이디어를 디자인과 웹 프로토타입으로 직접 시험합니다.',
+  en: 'I’m Seo Juwon, working toward entrepreneurship by testing planned ideas through design and web prototypes.',
 };
 
-export const aboutPublicWorkSlugs = ['formulazip', 'k-00'] as const;
+export const aboutPublicWorkSlugs = ['nully-ai', 'designgraphy', 'design-pick'] as const;
 /** Date of the latest About content revision, kept for the sitemap `lastmod`. */
-export const aboutContentUpdatedOn = '2026-11-09';
+export const aboutContentUpdatedOn = '2026-12-25';
 /** The same revision as a full ISO 8601 datetime in KST, which schema.org `dateModified` requires. */
-export const aboutContentModifiedAt = '2026-11-09T22:15:57+09:00';
+export const aboutContentModifiedAt = '2026-12-25T16:31:25+09:00';
 
 export const aboutIntro: Copy = {
-  ko: '온라인에서는 Seoharo라는 이름으로 활동해 온 서주원입니다. 상상한 것을 직접 만들어 보고, 더 나은 방향을 찾아가는 일을 좋아합니다. 디자인과 마케팅, 개발을 오가며 아이디어를 구체적인 화면과 서비스로 옮깁니다. 기획과 글로 생각을 정리하고, 사람들과 목표를 맞춰 팀을 이끌어 실행합니다. 새로운 일을 배우는 데 주저하지 않고, 맡은 일은 끝까지 이어가는 것을 중요하게 생각합니다.',
-  en: 'I’m Seo Juwon, known online as Seoharo. I enjoy making what I imagine and finding a better direction along the way. I move between design, marketing, and development to turn ideas into interfaces and services. I clarify ideas through planning and writing, align people around a goal, and lead the work forward. I value learning new things and following through on the work I take on.',
+  ko: '창업가를 지향하는 서주원입니다. 기획과 글로 생각을 정리하고, 직접 만든 프로토타입에서 문제를 확인해 다음 시도를 정합니다. 팀에서는 의견을 먼저 듣고, 다른 선택이 더 낫다고 판단하면 이유를 설명해 함께 방향을 맞추려 합니다. 프로젝트에서 생긴 문제와 실패를 다음 작업의 자료로 삼습니다.',
+  en: 'I’m Seo Juwon, working toward entrepreneurship. I clarify ideas through planning and writing, then use prototypes to find problems and shape the next attempt. In a team, I listen first and explain my reasoning when I believe another approach will work better. I use setbacks from projects as material for the next iteration.',
 };
 
 export interface GrowthStep {
@@ -84,8 +84,8 @@ export const aboutGrowth: GrowthStep[] = [
     tags: [{ ko: '# 디자인', en: '# Design' }, { ko: '# 마케팅', en: '# Marketing' }, { ko: '# 개발', en: '# Development' }],
     title: { ko: '디자인·마케팅·개발 학습', en: 'Learning design, marketing, and development' },
     body: {
-      ko: '디자인은 취미에서 프리랜서 작업으로 이어졌습니다. SNS 마케팅과 데이터 분석을 배우고, 사이트 구성 기획과 제품 UI/UX 작업에도 참여했습니다. 디자인과 마케팅, 개발을 함께 다루며 아이디어를 여러 관점에서 살펴보는 경험을 쌓았습니다.',
-      en: 'Design grew from a personal interest into freelance work. I learned social media marketing and data analysis, and contributed to website planning and product UI/UX. Working across design, marketing, and development helped me look at ideas from several perspectives.',
+      ko: '디자인은 개인 관심에서 프리랜서 작업으로 이어졌습니다. SNS 마케팅과 데이터 분석을 배우고, 웹사이트 구성 기획과 제품 UI/UX 작업에 참여했습니다.',
+      en: 'Design grew from a personal interest into freelance work. I learned social media marketing and data analysis, and contributed to website planning and product UI/UX.',
     },
     learning: { ko: '디자인·마케팅·개발을 함께 보는 관점', en: 'A perspective that connects design, marketing, and development' },
   },
@@ -96,8 +96,8 @@ export const aboutGrowth: GrowthStep[] = [
     tags: [{ ko: '# 프로젝트 기획', en: '# Project planning' }, { ko: '# 팀 리딩', en: '# Team leadership' }],
     title: { ko: '프로젝트 운영과 팀 리딩', en: 'Project operations and team leadership' },
     body: {
-      ko: '직접 시작한 프로젝트와 팀 활동을 통해 기획한 일을 운영하고, 사람들과 소통하는 방법을 배웠습니다. 여러 팀을 이끌면서 목표를 맞추고 역할을 나눠 실행하는 경험을 쌓았습니다. 맡은 일을 끝까지 이어가는 책임감을 중요하게 생각합니다.',
-      en: 'Through projects I started and team activities, I learned to run the work and communicate with people. Leading teams gave me practice aligning on a goal and sharing responsibilities. I value taking responsibility and following through.',
+      ko: '프로젝트와 팀 활동을 운영하며 목표를 맞추고 역할을 나누는 법을 배웠습니다. 팀원의 의견을 먼저 듣고, 비효율적이라고 판단한 선택은 이유를 설명하며 설득하려고 합니다.',
+      en: 'Project and team work taught me to align around goals and share responsibilities. I listen to teammates first and explain my reasoning when I believe a choice is inefficient.',
     },
     learning: { ko: '기획·팀 리딩·끝까지 이어가는 책임감', en: 'Planning, team leadership, and responsibility' },
   },
@@ -108,8 +108,8 @@ export const aboutGrowth: GrowthStep[] = [
     tags: [{ ko: '# AI 활용', en: '# Working with AI' }, { ko: '# 빠른 실행', en: '# Fast execution' }],
     title: { ko: '생각을 시험하고, 다시 쌓는 지금', en: 'Testing ideas and building again' },
     body: {
-      ko: '요즘은 AI로 상상을 빠르게 시험하고, 디자인과 웹 작업으로 구체화하고 있습니다. 글과 말로 방향을 정리한 뒤 먼저 만들어 보는 실행 방식으로 새로운 작업을 다시 쌓고 있습니다. 디자인 작업과 팀 리딩도 이어가고 있습니다.',
-      en: 'I now use AI to test what I imagine and make it concrete through design and web projects. I clarify the direction through writing and conversation, then start making. I’m building a new body of work while continuing design work and team leadership.',
+      ko: '지금은 AI와 보안 분야까지 관심을 넓혀, 작은 프로토타입으로 아이디어를 시험합니다. 실패한 이유와 수정한 내용을 기록해 다음 작업에 반영하고 있습니다.',
+      en: 'I’m expanding my interests into AI and security, testing ideas with small prototypes. I record what failed and what changed so the next project can build on it.',
     },
     learning: { ko: '상상을 빠르게 시도하고 결과물로 옮기기', en: 'Trying an idea quickly and turning it into a result' },
     current: true,

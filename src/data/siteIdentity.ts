@@ -1,8 +1,8 @@
-export const SITE_NAME = '서주원 | Brand Designer • Marketer • Developer';
+export const SITE_NAME = '서주원 | Seopi';
 
 // Search-result source labels are distinct from the unchanged page/tab titles.
 export const SEARCH_SITE_NAME = '서주원';
-export const SEARCH_SITE_ALIASES = ['Seoharo', 'seoharo.kro.kr'] as const;
+export const SEARCH_SITE_ALIASES = ['Seopi', 'Seo Juwon'] as const;
 
 const pageLabels = {
   ko: {

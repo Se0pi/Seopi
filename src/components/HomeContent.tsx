@@ -6,43 +6,33 @@ import { careerEntries, careerGroups } from '../data/portfolioContent';
 const works = [
   {
     number: '01',
-    title: 'RGBdom',
-    kind: { ko: '컬러 도구', en: 'Color tool' },
+    slug: 'nully-ai',
+    title: 'Nully AI',
+    kind: { ko: '개발 중', en: 'In development' },
     description: {
-      ko: '색을 만들고 조합을 살펴볼 수 있는 컬러 도구입니다.',
-      en: 'A small color tool for exploring and combining colors.',
+      ko: '개인 AI 프로젝트. 상세 소개는 개발을 정리한 뒤 추가합니다.',
+      en: 'A personal AI project. A fuller introduction will follow after development.',
     },
-    href: 'https://designs.kro.kr/',
   },
   {
     number: '02',
-    title: 'Planor',
-    kind: { ko: '시간 기록 · 계획', en: 'Time & planning' },
+    slug: 'designgraphy',
+    title: '디자인그래피',
+    kind: { ko: '디자인 레퍼런스 아카이브', en: 'Design reference archive' },
     description: {
-      ko: '공부·업무·휴식 시간을 기록하고 계획을 정리하는 웹 앱입니다.',
-      en: 'A web app for tracking study, work, and rest and organizing plans.',
+      ko: '공식 디자인 가이드를 모아 검색하고 원문으로 연결하는 프로토타입입니다.',
+      en: 'A prototype for finding official design guides and opening their original sources.',
     },
-    href: 'https://planor.kro.kr/',
   },
   {
     number: '03',
-    title: '나랏말싸미',
-    kind: { ko: '한글 타자 연습', en: 'Hangul typing' },
+    slug: 'design-pick',
+    title: 'Design Pick',
+    kind: { ko: '디자인 도구', en: 'Design tools' },
     description: {
-      ko: '시와 글을 입력하며 타수와 정확도를 확인하는 타자 연습 서비스입니다.',
-      en: 'A typing practice service that measures speed and accuracy as you type.',
+      ko: '색상 탐색과 코드 복사·내보내기를 모은 디자인 도구 프로젝트입니다.',
+      en: 'A design tool project for exploring colors and copying or exporting codes.',
     },
-    href: 'https://훈민정음.kro.kr/',
-  },
-  {
-    number: '04',
-    title: 'Cokform',
-    kind: { ko: '폼 제작 도구', en: 'Form builder' },
-    description: {
-      ko: '행사·교육·커뮤니티 신청 폼을 만들고 접수를 받는 웹 서비스입니다.',
-      en: 'A web service for creating registration forms for events and communities.',
-    },
-    href: 'https://cokform.pages.dev/',
   },
 ];
 
@@ -66,10 +56,8 @@ export default function HomeContent() {
           <ol className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {works.map((work) => (
               <li key={work.number}>
-                <a
-                  href={work.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  <Link
+                  to={`/portfolio/${work.slug}`}
                   className="group grid min-h-[116px] grid-cols-[2.25rem_minmax(0,1fr)_auto] items-start gap-3 py-5 transition-colors focus-visible:outline-offset-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_9rem_auto] sm:items-center sm:gap-5 sm:py-6"
                 >
                   <span className="pt-1 text-xs font-semibold tabular-nums text-[var(--muted-copy)] sm:pt-0">{work.number}</span>
@@ -83,7 +71,7 @@ export default function HomeContent() {
                     {work.kind[language]}
                   </span>
                   <ArrowUpRight className="col-start-3 row-start-1 mt-1 text-[var(--muted-copy)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand-accent)] sm:col-start-4 sm:row-start-1 sm:mt-0" size={18} aria-hidden="true" />
-                </a>
+                </Link>
               </li>
             ))}
           </ol>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>서주원 링크 미리보기 이미지 원본</title>
+    <title>Seopi 링크 미리보기 이미지 원본</title>
     <style>
       @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
       * { box-sizing: border-box; }
@@ -27,7 +27,7 @@
   <body>
     <main aria-label="서주원 링크 미리보기 카드">
       <div class="accent" aria-hidden="true"></div>
-      <div class="identity"><img src="/assets/juwon-mark.svg" alt="" /><strong id="name">서주원<span>Seoharo</span></strong></div>
+      <div class="identity"><img src="/assets/juwon-mark.svg" alt="" /><strong id="name">서주원<span>Seopi</span></strong></div>
       <h1 id="headline">생각을 시도하고
 현실로 만듭니다.</h1>
       <p class="description" id="description">만든 것과 만들어 온 과정.</p>
@@ -45,8 +45,8 @@
       addEventListener('resize', fitArtwork);
       if (new URLSearchParams(location.search).get('lang') === 'en') {
         document.documentElement.lang = 'en';
-        document.getElementById('name').textContent = 'Seo Juwon · Seoharo';
-        document.getElementById('headline').textContent = 'I try ideas.\nThen make them real.';
+        document.getElementById('name').textContent = 'Seo Juwon · Seopi';
+        document.getElementById('headline').textContent = 'Ideas, planned and\nput into practice.';
         document.getElementById('description').textContent = 'Explore the ideas, decisions and prototypes behind my projects.';
         document.getElementById('fields').textContent = 'Planning · Design · Web projects';
         document.querySelector('main').setAttribute('aria-label', 'Seo Juwon link preview card');
@@ -66,18 +66,17 @@
           context.font = `${weight} ${size}px "Pretendard Variable", sans-serif`;
           context.fillStyle = color; context.fillText(value, x, y);
         };
-        text(english ? 'Seo Juwon · Seoharo' : '서주원', 142, 100, 30, 700);
-        if (!english) text('Seoharo', 234, 100, 22, 500, '#667085');
-        text(english ? 'I try ideas.' : '생각을 시도하고', 72, 244, english ? 64 : 60, 730);
-        text(english ? 'Then make them real.' : '현실로 만듭니다.', 72, 322, english ? 64 : 60, 730);
-        text(english ? 'Explore the ideas, decisions and prototypes' : '만든 것과 만들어 온 과정.', 72, 400, 24, 500, '#4c5665');
-        if (english) text('behind my projects.', 72, 440, 24, 500, '#4c5665');
+        text(english ? 'Seo Juwon · Seopi' : '서주원', 142, 100, 30, 700);
+        if (!english) text('Seopi', 234, 100, 22, 500, '#667085');
+        text(english ? 'Planning ideas,' : '생각을 기획하고', 72, 244, english ? 64 : 60, 730);
+        text(english ? 'then making them real.' : '직접 현실로 만듭니다.', 72, 322, english ? 64 : 60, 730);
+        text(english ? 'Explore Nully AI, Designgraphy and Design Pick.' : 'Nully AI · 디자인그래피 · Design Pick의 과정과 판단을 담았습니다.', 72, 400, 24, 500, '#4c5665');
         context.strokeStyle = '#d6dce5'; context.beginPath(); context.moveTo(72, 542); context.lineTo(1128, 542); context.stroke();
-        text(english ? 'Planning · Design · Web projects' : '기획 · 디자인 · 웹 프로젝트', 72, 578, 20, 550, '#4c5665');
+        text(english ? 'Entrepreneur · Planning · Prototypes' : '창업가 · 기획 · 프로토타입', 72, 578, 20, 550, '#4c5665');
         context.textAlign = 'right'; text('seoharo.kro.kr', 1128, 578, 20, 650, '#0145f2');
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
-        link.download = `seoharo-${english ? 'en' : 'ko'}-v1.png`; link.click();
+        link.download = `seopi-${english ? 'en' : 'ko'}-v1.png`; link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 1000);
       });
     </script>

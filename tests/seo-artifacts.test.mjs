@@ -17,10 +17,13 @@ test('real public HTML artifacts stay within output and exclude private data', a
     await cp('public/licenses', join(directory, 'licenses'), { recursive: true });
     await writeFile(join(directory, 'assets/runtime.js'), '/* Fixture resource; rendering is the real App. */');
     await cp('public/favicon.svg', join(directory, 'favicon.svg'));
+    await cp('public/favicon.ico', join(directory, 'favicon.ico'));
+    await cp('public/apple-touch-icon.png', join(directory, 'apple-touch-icon.png'));
+    await cp('public/llms.txt', join(directory, 'llms.txt'));
     const pages = [...publicPages.map(page => renderPage(page.path)), renderPage('/404')];
     const input = { outputDirectory: directory, template, pages, cname: 'seoharo.kro.kr' };
-    assert.deepEqual(await writeSiteArtifacts(input), { pages: 17, aliases: 12, notFound: 1 });
-    assert.deepEqual(await verifySeoBuild(directory), { pages: 17, aliases: 12, notFound: 1, sitemapUrls: 17 });
+    assert.deepEqual(await writeSiteArtifacts(input), { pages: 18, aliases: 12, notFound: 1 });
+    assert.deepEqual(await verifySeoBuild(directory), { pages: 18, aliases: 12, notFound: 1, sitemapUrls: 18 });
     const stalePreview = join(directory, 'assets/previews/retired-screen-preview.webp');
     await cp('public/assets/previews/designgraphy-home-preview.webp', stalePreview);
     await assert.rejects(verifySeoBuild(directory), /Unexpected preview asset/);
@@ -29,7 +32,7 @@ test('real public HTML artifacts stay within output and exclude private data', a
     const home = await readFile(join(directory, 'index.html'), 'utf8');
     const homeHead = home.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)[1];
     for (const tag of [
-      '<meta property="og:image:alt" content="서주원·Seoharo 이름과 개인 로고, 생각을 시도하고 현실로 만든다는 소개가 담긴 카드" />',
+      '<meta property="og:image:alt" content="서주원 Seopi 로고와 창업가 소개, 대표 프로젝트를 담은 미리보기 카드" />',
       '<meta name="twitter:card" content="summary_large_image" />',
     ]) {
       assert.ok(homeHead.includes(tag));
@@ -39,7 +42,7 @@ test('real public HTML artifacts stay within output and exclude private data', a
       await assert.rejects(verifySeoBuild(directory), /Wrong sharing metadata/);
       await writeFile(join(directory, 'index.html'), home);
     }
-    for (const imageUrl of ['https://evil.example/image.png', 'https://seoharo.kro.kr/assets/../private.png', 'https://seoharo.kro.kr/assets/share/seoharo-ko-v1.png?key=private']) {
+    for (const imageUrl of ['https://evil.example/image.png', 'https://seoharo.kro.kr/assets/../private.png', 'https://seoharo.kro.kr/assets/share/seopi-ko-v1.png?key=private']) {
       const unsafePages = pages.map((page, index) => index ? page : { ...page, metadata: { ...page.metadata, imageUrl } });
       await assert.rejects(writeSiteArtifacts({ ...input, pages: unsafePages }), /Invalid sharing image/);
     }
@@ -60,6 +63,7 @@ test('real public HTML artifacts stay within output and exclude private data', a
     assert.match(await readFile(join(directory, 'contact/index.html'), 'utf8'), /mailto:seoharo0111@gmail.com/);
     const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
     assert.ok(sitemap.includes('https://seoharo.kro.kr/portfolio/company-work/'));
+    assert.equal((sitemap.match(/<lastmod>/g) ?? []).length, 18);
     assert.ok(!sitemap.includes('/career/group/'));
     for (const path of ['/../../escape', '/%2e%2e/escape', '//evil.example/x', '/x\\y']) assert.throws(() => getHtmlOutputPath(directory, path));
     assert.throws(() => readPngDimensions(Buffer.alloc(24)));
