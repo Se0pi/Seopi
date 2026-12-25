@@ -4,8 +4,8 @@ import { withAppRenderer } from './helpers/render-app.mjs';
 
 const destinations = [
   ['email', 'mailto:seoharo0111@gmail.com'],
-  ['linkedin', 'https://www.linkedin.com/in/seoharo/'],
-  ['github', 'https://github.com/haroseo'],
+  ['linkedin', 'https://www.linkedin.com/in/seopi/'],
+  ['github', 'https://github.com/se0pi'],
 ];
 
 test('every footer offers named icon links to the approved contact destinations without replacing its existing content', async () => {

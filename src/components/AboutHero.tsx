@@ -57,7 +57,7 @@ export default function AboutHero() {
               <dl className="grid grid-cols-1 gap-x-8 gap-y-6 text-zinc-300 sm:grid-cols-2">
                 {channels.map((channel) => {
                   const external = channel.id !== 'email';
-                  const display = channel.id === 'linkedin' ? 'linkedin.com/in/seoharo' : channel.href.replace(/^mailto:/, '').replace(/^https:\/\//, '');
+                  const display = channel.id === 'linkedin' ? 'linkedin.com/in/seopi' : channel.href.replace(/^mailto:/, '').replace(/^https:\/\//, '');
                   return (
                     <div key={channel.id} className={'border-b border-zinc-900 py-2 ' + (channel.id === 'github' ? 'sm:col-span-2' : '')}>
                       <dt className="flex items-center justify-between text-[10px] font-bold uppercase text-zinc-400">

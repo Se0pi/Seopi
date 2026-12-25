@@ -99,7 +99,7 @@ export async function verifySeoBuild(outputDirectory) {
     if (work) requireCheck(main.includes(escapeHtml(work.headline.ko)) && main.includes(escapeHtml(work.title)), `Wrong project body: ${page.path}`);
     if (career) requireCheck(main.includes(escapeHtml(career.summary.ko)), `Wrong career body: ${page.path}`);
     if (page.path === '/') for (const stage of aboutGrowth) requireCheck(main.includes(escapeHtml(stage.title.ko)), 'Missing growth stage');
-    if (page.path === '/contact/') for (const href of ['mailto:seoharo0111@gmail.com', 'https://github.com/haroseo', 'https://www.linkedin.com/in/seoharo/']) requireCheck(main.includes(href), 'Missing approved contact');
+    if (page.path === '/contact/') for (const href of ['mailto:seoharo0111@gmail.com', 'https://github.com/se0pi', 'https://www.linkedin.com/in/seopi/']) requireCheck(main.includes(href), 'Missing approved contact');
     if (page.path === '/portfolio/company-work/') requireCheck(main.includes('LUXERET') && main.includes('Knowly'), 'Missing company contributions');
     if (page.path === '/career/business-operations/') for (const name of ['RoFolder', 'Limited', '로블갤러리']) requireCheck(main.includes(name), 'Missing business record');
   }

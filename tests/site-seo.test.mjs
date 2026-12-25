@@ -31,7 +31,7 @@ test('metadata describes approved identity without inferring private facts', () 
   assert.equal(person.mainEntityOfPage['@id'], 'https://seoharo.kro.kr/#page');
   const profile = about.structuredData['@graph'].find(item => item['@type'] === 'ProfilePage');
   assert.deepEqual(profile.mentions.map(item => item['@id']), aboutPublicWorkSlugs.map(slug => `https://seoharo.kro.kr/portfolio/${slug}/#project`));
-  assert.deepEqual(person.sameAs, ['https://github.com/haroseo', 'https://www.linkedin.com/in/seoharo/']);
+  assert.deepEqual(person.sameAs, ['https://github.com/se0pi', 'https://www.linkedin.com/in/seopi/']);
   assert.doesNotMatch(JSON.stringify(person), /birthDate|worksFor|address|email|school/i);
   const descriptions = publicPages.filter(p => p.indexable).map(p => getPageMetadata(p.path, 'ko').description);
   assert.equal(new Set(descriptions).size, descriptions.length);

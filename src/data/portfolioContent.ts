@@ -176,7 +176,7 @@ export const selectedWorks: SelectedWork[] = [
     output: { ko: '컬러 피커 · 팔레트 · 디자인 도구', en: 'Color picker · Palettes · Design tools' },
     image: '/assets/designpick.webp', imageAlt: { ko: 'Design Pick 색상환과 디자인 도구 소개 커버', en: 'Design Pick cover featuring a color wheel and design tools' },
     href: 'https://designs.kro.kr',
-    github: 'https://github.com/haroseo/Design-Pick',
+    github: 'https://github.com/se0pi/Design-Pick',
     notes: [
       { title: { ko: '화면에서 확인할 수 있는 것', en: 'What the public version shows' }, body: { ko: 'RGB 채널 조절, 색상 코드 복사, 팔레트 탐색과 보관함을 구성한 컬러 도구입니다. CSS 변수와 Tailwind 설정 내보내기, 폰트 미리보기와 디자인 학습 자료 메뉴도 공개 버전에 포함되어 있습니다.', en: 'The public version includes RGB channel controls, color-code copying, palette browsing and saved palettes. It also presents CSS variable and Tailwind config export, font previews and design learning resources.' } },
       { title: { ko: '공개 버전 안내', en: 'About the linked version' }, body: { ko: '이곳에서는 Design Pick이라는 이름으로 소개합니다. 연결된 공개 사이트의 제목과 일부 메뉴에는 RGBdom이라는 이름이 남아 있습니다. 실제 기능과 작업 범위를 구분해 기록하며, 이용자 수나 성과를 주장하지 않습니다.', en: 'This portfolio introduces the project as Design Pick. The linked public site still uses RGBdom in its title and some menus. This record describes the visible tools without claiming user counts or business outcomes.' } },

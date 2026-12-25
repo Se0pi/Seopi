@@ -2,7 +2,7 @@
 
 Seoharo라는 이름으로 활동해 온 서주원의 소개, 작업과 경력, 협업 연락처를 정리한 포트폴리오입니다.
 
-[사이트](https://seoharo.kro.kr/) · [소스](https://github.com/haroseo/Seoharo)
+[사이트](https://seoharo.kro.kr/) · [소스](https://github.com/se0pi/Seoharo)
 
 ![포트폴리오 실제 화면](preview/portfolio-desktop.png)
 
