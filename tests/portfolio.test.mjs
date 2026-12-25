@@ -513,8 +513,8 @@ test('contact page exposes only the three approved channels with safe destinatio
   const { contactChannels } = await import('../src/data/contactChannels.ts');
   assert.deepEqual(contactChannels.map(({ id, label, href }) => [id, label.ko, href]), [
     ['email', 'Email', 'mailto:seoharo0111@gmail.com'],
-    ['github', 'GitHub', 'https://github.com/haroseo'],
-    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/seoharo/'],
+    ['github', 'GitHub', 'https://github.com/se0pi'],
+    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/seopi/'],
   ]);
   const contact = readFileSync(new URL('../src/components/ContactPage.tsx', import.meta.url), 'utf8');
   assert.match(contact, /const \{ language, t \} = useLanguage\(\)/);

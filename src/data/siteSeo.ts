@@ -86,7 +86,7 @@ export function getPageMetadata(pathname: string, language: Locale): PageMetadat
     graph.push({
       '@type': 'Person', '@id': personId, name: '서주원', alternateName: ['Seopi', 'Seo Juwon'],
       description: aboutHeroIntro[language], url: `${SITE_ORIGIN}/`, mainEntityOfPage: { '@id': `${SITE_ORIGIN}/#page` },
-      sameAs: ['https://github.com/haroseo', 'https://www.linkedin.com/in/seoharo/'],
+      sameAs: ['https://github.com/se0pi', 'https://www.linkedin.com/in/seopi/'],
     });
     if (project) {
       const evidence = projectEvidence.find(item => item.slug === project.slug);
