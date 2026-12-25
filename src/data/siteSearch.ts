@@ -45,6 +45,14 @@ function getCareerHref(slug: string) {
 export function buildSiteSearchIndex(): SiteSearchEntry[] {
   const entries: SiteSearchEntry[] = [
     {
+      id: 'brand:history',
+      title: { ko: '로고 변천', en: 'Logo history' },
+      section: { ko: '브랜드', en: 'Brand' },
+      excerpt: { ko: '서하루 시절 사용한 캐릭터, 직접 만든 첫 로고 Seoharo, 현재의 Seopi를 구분해 기록했습니다.', en: 'A record distinguishing a character used during the 서하루 period, the first self-made Seoharo logo, and the current Seopi identity.' },
+      href: '/brand-history',
+      terms: [sameCopy('서하루'), sameCopy('Seoharo'), sameCopy('로고'), sameCopy('logo')],
+    },
+    {
       id: 'about:overview',
       title: { ko: '서주원 · Seopi 소개', en: 'Seo Juwon · Seopi · About' },
       section: { ko: '소개', en: 'About' },

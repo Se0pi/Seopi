@@ -5,13 +5,12 @@ import AboutReveal from './AboutReveal';
 import Timeline from './Timeline';
 import Skills from './Skills';
 import AboutWorkPreview from './AboutWorkPreview';
-import BrandHistory from './BrandHistory';
 import '../about-original.css';
 
 export default function About() {
   const { t, language } = useLanguage();
   const profileDetails = [
-    { label: t('주요 역할', 'Primary role'), value: t('창업가', 'Entrepreneur') },
+    { label: t('주요 역할', 'Primary role'), value: 'Entrepreneur' },
     { label: t('일하는 방식', 'How I work'), value: t('말과 글로 방향을 정리하고, 직접 만들어 보며 개선합니다.', 'I clarify direction through writing and conversation, then build and improve it.') },
     { label: t('핵심 지향점', 'Core approach'), value: aboutPrinciple[language] },
     { label: t('주요 강점', 'Key strengths'), value: t('기획 · 글쓰기 · 의견 조율', 'Planning · Writing · Team communication') },
@@ -21,15 +20,13 @@ export default function About() {
     <div className="about-original">
       <AboutHero />
 
-      <AboutWorkPreview />
-
-      <section id="about-experience" tabIndex={-1} className="about-original-section relative overflow-hidden border-b border-[var(--line)] bg-[var(--site-surface)] px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="about-fields-heading">
-        <div className="relative z-10 mx-auto max-w-7xl space-y-14">
+      <section id="about-experience" tabIndex={-1} className="about-original-section relative overflow-hidden border-b border-zinc-900 bg-black px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="about-fields-heading">
+        <div className="relative z-10 mx-auto max-w-7xl space-y-24">
           <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
             <AboutReveal className="space-y-12">
               <div className="space-y-6">
                 <h2 id="about-fields-heading" className="section-title font-display font-bold">
-                  {t('아이디어를 기획하고, 직접 시험합니다.', 'Plan an idea. Then test it yourself.')}
+                  {t('디자인, 마케팅, 프로그래밍.', 'Design, Marketing, Programming.')}
                 </h2>
                 <p className="max-w-3xl text-[15px] font-normal leading-7 text-zinc-300">
                   {aboutIntro[language]}
@@ -63,7 +60,7 @@ export default function About() {
 
       <Timeline />
       <Skills />
-      <BrandHistory />
+      <AboutWorkPreview />
     </div>
   );
 }

@@ -15,6 +15,7 @@ const pageLabels = {
     '/clubs': '동아리',
     '/contact': '연락',
     '/career': '경력',
+    '/brand-history': '로고 변천',
   },
   en: {
     '/about': 'About',
@@ -26,6 +27,7 @@ const pageLabels = {
     '/clubs': 'Clubs',
     '/contact': 'Contact',
     '/career': 'Career',
+    '/brand-history': 'Logo history',
   },
 } as const;
 

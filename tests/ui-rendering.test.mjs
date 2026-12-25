@@ -36,12 +36,23 @@ test('the home reading flow ends with public work previews and a direct portfoli
     assert.ok(main.indexOf('id="about-work"') > main.indexOf('id="about"'));
     assert.match(preview, /href="\/portfolio#projects"/);
     assert.match(main, language === 'ko' ? /서주원입니다/ : /I’m Seo Juwon\./);
+    assert.ok(main.indexOf('id="about-work"') > main.indexOf('id="about-growth"'));
     for (const slug of ['nully-ai', 'designgraphy', 'design-pick']) {
       assert.match(preview, new RegExp(`href="/portfolio/${slug}"`));
     }
     assert.match(preview, language === 'ko' ? /프로토타입/ : /prototype/i);
     assert.doesNotMatch(renderPage('/contact', language), /id="about-work"/);
   }
+});
+
+test('logo history is a separate page and the header mark has its own route', () => {
+  const history = renderPage('/brand-history');
+  const header = readFileSync(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
+  assert.match(history, /<h1[^>]*>로고의 변천<\/h1>/);
+  assert.match(history, /직접 만든 첫 로고입니다/);
+  assert.match(history, /직접 만든 캐릭터는 아닙니다/);
+  assert.doesNotMatch(renderPage('/'), /<section[^>]*id="brand-history"/);
+  assert.match(header, /to="\/brand-history"/);
 });
 
 test('return navigation appears on secondary destinations with safe fallback names, never on primary pages', () => {

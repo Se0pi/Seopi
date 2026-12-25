@@ -14,7 +14,7 @@ test('only real detail pages and canonical equivalents are indexable', () => {
   assert.equal(getPageMetadata('/career/not-real', 'ko').canonicalUrl, null);
   for (const bad of ['//evil.example/a', '/../../escape', '/x\\y', '/%2e%2e/escape', '/x?y']) assert.equal(resolvePublicPage(bad), null);
   assert.deepEqual(publicPages.filter(p => p.indexable).map(p => p.path), [
-    '/', '/portfolio/', '/contact/', '/career/', '/portfolio/nully-ai/', '/portfolio/designgraphy/', '/portfolio/one-to-z/', '/portfolio/packinapp/', '/portfolio/jobsearching/', '/portfolio/k-00/', '/portfolio/formulazip/', '/portfolio/planor/',
+    '/', '/portfolio/', '/contact/', '/career/', '/brand-history/', '/portfolio/nully-ai/', '/portfolio/designgraphy/', '/portfolio/one-to-z/', '/portfolio/packinapp/', '/portfolio/jobsearching/', '/portfolio/k-00/', '/portfolio/formulazip/', '/portfolio/planor/',
     '/portfolio/design-pick/', '/portfolio/naratmalsami/', '/portfolio/company-work/',
     '/career/freelance-design/', '/career/business-operations/', '/career/function-factory/',
   ]);
