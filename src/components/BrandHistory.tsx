@@ -8,19 +8,19 @@ const history = [
     name: '서하루',
     image: '/assets/brand-history-01.webp',
     alt: { ko: '서하루 활동 당시 사용된 캐릭터 이미지', en: 'Character image used during the 서하루 period' },
-    note: { ko: '당시 사용한 캐릭터입니다. 직접 만든 캐릭터는 아닙니다.', en: 'A character used at the time. It was not created by me.' },
+    note: { ko: '메타버스 관련 플랫폼에서 활동할 때 사용한 캐릭터입니다. 지인이 만들어 준 것으로, 제가 직접 만든 캐릭터는 아닙니다.', en: 'A character I used while active on a metaverse-related platform. A friend made it; it was not my own character design.' },
   },
   {
     name: 'Seoharo',
     image: '/assets/brand-history-02.webp',
     alt: { ko: '검정과 파랑의 기하형 로고', en: 'A geometric black and blue logo' },
-    note: { ko: '이름을 표현한 로고가 아니라, 직접 만든 첫 로고입니다.', en: 'This was not a rendering of a name. It was the first logo I made myself.' },
+    note: { ko: '직접 기획하고 여러 의견을 나누는 토론을 거쳐 만든 첫 로고입니다.', en: 'The first logo I planned and made myself, after discussing and refining the direction with others.' },
   },
   {
     name: 'Seopi',
     image: '/assets/brand-history-03.webp',
     alt: { ko: '둥근 안경을 쓴 서피 로고', en: 'The Seopi logo with round glasses' },
-    note: { ko: '현재 사용하는 이름과 로고입니다.', en: 'The name and logo I use now.' },
+    note: { ko: '현재 사용하는 이름과 로고입니다. 서피라는 이름과 시각 표현을 지금의 기준으로 정리했습니다.', en: 'The name and logo I use now, bringing the Seopi identity into its current form.' },
   },
 ];
 
@@ -34,9 +34,9 @@ export default function BrandHistory() {
         </Link>
         <AboutReveal>
           <p className="text-xs font-semibold tracking-wide text-zinc-400">SEOPI · BRAND RECORD</p>
-          <h1 id="brand-history-heading" className="mt-3 text-3xl font-bold leading-tight text-white sm:text-5xl">{t('로고의 변천', 'Logo history')}</h1>
+          <h1 id="brand-history-heading" className="mt-3 text-3xl font-bold leading-tight text-white sm:text-5xl">{t('서주원 이름과 로고의 변천', 'Seo Juwon’s name and logo history')}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-300 sm:text-base">
-            {t('서하루 시절 사용한 캐릭터와, 직접 만든 첫 로고 Seoharo, 현재의 Seopi까지를 구분해 기록했습니다.', 'A record of the character used during the 서하루 period, the first logo I made myself called Seoharo, and the current Seopi identity.')}
+            {t('서하루라는 이름으로 메타버스 관련 플랫폼에서 활동할 때 지인이 만들어 준 캐릭터를 사용했습니다. 이후 직접 기획하고 토론을 거쳐 첫 로고 Seoharo를 만들었고, 지금은 Seopi라는 이름과 로고를 사용합니다.', 'While using the name 서하루 on a metaverse-related platform, I used a character made by a friend. Later, I planned and discussed the direction behind my first logo, Seoharo. Today, I use the name and logo Seopi.')}
           </p>
         </AboutReveal>
         <ol className="brand-history__list mt-10 sm:mt-14">
