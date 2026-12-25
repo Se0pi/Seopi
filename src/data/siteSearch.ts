@@ -46,11 +46,11 @@ export function buildSiteSearchIndex(): SiteSearchEntry[] {
   const entries: SiteSearchEntry[] = [
     {
       id: 'about:overview',
-      title: { ko: '서주원 · Seoharo 소개', en: 'Seo Juwon · Seoharo · About' },
+      title: { ko: '서주원 · Seopi 소개', en: 'Seo Juwon · Seopi · About' },
       section: { ko: '소개', en: 'About' },
       excerpt: aboutIntro,
       href: '/about#about',
-      terms: [aboutPrinciple],
+      terms: [aboutPrinciple, sameCopy('Seopi'), sameCopy('Seo Juwon')],
     },
     {
       id: 'about:greeting',

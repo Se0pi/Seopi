@@ -50,9 +50,9 @@ export function ProjectDetail({ slug }: { slug: string }) {
           <a href="#design-screens-heading" className="sj-button sj-button--primary">{t(`전체 화면 ${study.screens.length}개 보기`, `See all ${study.screens.length} screens`)}<ArrowRight size={16} aria-hidden="true" /></a>
         </nav>}
       </header>
-      {!study && !evidence && <WorkVisual key={work.slug} work={work} priority />}
+      {!study && !evidence && slug !== 'nully-ai' && <WorkVisual key={work.slug} work={work} priority />}
       <section id="project-notes" tabIndex={-1} className="sj-case-notes scroll-mt-20" aria-labelledby="project-notes-heading">
-        <h2 id="project-notes-heading">{t('작업에 담은 생각.', 'Thinking behind the work.')}</h2>
+        <h2 id="project-notes-heading">{slug === 'nully-ai' ? t('진행 상황', 'Status') : t('작업에 담은 생각.', 'Thinking behind the work.')}</h2>
         <div>
           {work.notes.map((note, index) => <section key={note.title.en}>
             <span className="sj-caption">0{index + 1}</span>

@@ -35,7 +35,7 @@ export async function verifySeoBuild(outputDirectory) {
     }
     requireCheck(!/^assets\/(?:one-to-z|designgraphy|project-evidence)\//.test(path), `Original artwork in public build: ${path}`);
     if (/\.(?:js|html)$/.test(path)) requireCheck(!/https:\/\/(?:www\.)?(?:figma\.com\/design|claude\.ai\/artifact)\//i.test(await readFile(file, 'utf8')), `Source editor URL in public build: ${path}`);
-    requireCheck(expectedHtml.has(file) || [indexNowKeyFile, 'CNAME', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'icons.svg', '.nojekyll', '.well-known/discord.txt', 'licenses/bootstrap-icons-MIT.txt'].includes(path)
+    requireCheck(expectedHtml.has(file) || [indexNowKeyFile, 'CNAME', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'llms.txt', 'icons.svg', '.nojekyll', '.well-known/discord.txt', 'licenses/bootstrap-icons-MIT.txt'].includes(path)
       || (/^assets\//.test(path) && /\.(?:js|css|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(extname(path))), `Unexpected public file: ${path}`);
     if (path === '.well-known/discord.txt') requireCheck(/^dh=[a-zA-Z0-9_-]+$/.test((await readFile(file, 'utf8')).trim()), 'Unexpected content in legacy public domain challenge');
   }
@@ -69,6 +69,9 @@ export async function verifySeoBuild(outputDirectory) {
         requireCheck(head.split(tag).length - 1 === 1, `Missing or duplicate search verification: ${name}`);
       }
     }
+    if (['/', '/portfolio/', '/career/freelance-design/', '/career/function-factory/'].includes(page.path)) {
+      requireCheck(metadata.socialDescription.length >= 60 && metadata.socialDescription.length <= 120, `Social description length outside 60-120 characters: ${page.path}`);
+    }
     requireCheck(html.includes(`<title>${escapeHtml(metadata.title)}</title>`), `Wrong title: ${page.path}`);
     requireCheck(html.includes(`name="description" content="${escapeHtml(metadata.description)}"`), `Wrong description: ${page.path}`);
     requireCheck(html.includes(`<html lang="${metadata.language}">`), `Wrong document language: ${page.path}`);
@@ -100,6 +103,7 @@ export async function verifySeoBuild(outputDirectory) {
     if (page.path === '/portfolio/company-work/') requireCheck(main.includes('LUXERET') && main.includes('Knowly'), 'Missing company contributions');
     if (page.path === '/career/business-operations/') for (const name of ['RoFolder', 'Limited', '로블갤러리']) requireCheck(main.includes(name), 'Missing business record');
   }
+  requireCheck((await readFile(resolve(root, 'llms.txt'), 'utf8')).includes('Nully AI: 개발 중인 개인 AI 프로젝트'), 'Missing public llms.txt project summary');
   const pages = publicPages.filter(page => page.indexable).length;
   const aliases = publicPages.length - pages;
   requireCheck(descriptions.size === pages, 'Canonical descriptions must be distinct');

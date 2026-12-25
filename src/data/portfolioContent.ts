@@ -28,12 +28,12 @@ export const profile = {
   name: 'Seo Juwon',
   koreanName: '서주원',
   headline: {
-    ko: '브랜드 디자이너 · 마케터 · 개발자',
-    en: 'Brand Designer · Marketer · Developer',
+    ko: '창업가',
+    en: 'Entrepreneur',
   },
   summary: {
-    ko: 'Seoharo라는 이름으로 활동해 온 서주원입니다. 기획과 글로 생각을 정리하고, 디자인·마케팅·개발을 오가며 직접 만듭니다.',
-    en: 'I’m Seo Juwon, known online as Seoharo. I shape ideas through planning and writing, then build across design, marketing and development.',
+    ko: '서주원입니다. 기획과 글로 생각을 정리하고, 디자인·마케팅·개발을 오가며 직접 만듭니다.',
+    en: 'I’m Seo Juwon. I shape ideas through planning and writing, then build across design, marketing and development.',
   },
 };
 
@@ -52,6 +52,16 @@ export const skillGroups = [
 // Project covers are existing artwork, not presented as live product screenshots.
 // No unverified conversion, revenue, member or client counts are published.
 export const selectedWorks: SelectedWork[] = [
+  {
+    slug: 'nully-ai', title: 'Nully AI', category: 'development', status: 'prototype', projectStatus: 'ongoing', eyebrow: 'PERSONAL PROJECT · IN DEVELOPMENT', theme: 'ink',
+    headline: { ko: 'Nully AI를 개발하고 있습니다.', en: 'Nully AI is in development.' },
+    summary: { ko: '개발 중인 개인 AI 프로젝트입니다. 상세 소개는 작업 내용을 정리한 뒤 추가합니다.', en: 'A personal AI project in development. A fuller introduction will follow when the work is ready to document.' },
+    roles: { ko: '개인 프로젝트 · 진행 중', en: 'Personal project · In development' },
+    output: { ko: '개발 중인 AI 프로젝트', en: 'AI project in development' },
+    notes: [
+      { title: { ko: '진행 중', en: 'In development' }, body: { ko: '프로젝트를 더 개발하고 있습니다. 상세 소개는 구현과 작업 내용을 정리한 뒤 추가하겠습니다.', en: 'I am continuing development. A detailed case study will be added after I can document the implementation and work clearly.' } },
+    ],
+  },
   {
     slug: 'designgraphy', title: '디자인그래피', category: 'design', status: 'prototype', projectStatus: 'ongoing', eyebrow: 'DESIGN REFERENCE ARCHIVE', theme: 'blue',
     headline: { ko: '필요한 디자인 레퍼런스를,\n한곳에서.', en: 'Find your design\nreference in one place.' },
@@ -121,6 +131,8 @@ export const selectedWorks: SelectedWork[] = [
     summary: { ko: 'K-00(국민공공)은 필요한 기관과 공공서비스를 업무, 주제, 상황으로 찾을 수 있는 비공식 안내 사이트입니다.', en: 'K-00 is an independent directory for finding Korean public services by task, topic, or situation.' },
     roles: { ko: '서비스 기획 · UI 디자인 · 웹 개발', en: 'Service planning · UI design · Web development' },
     output: { ko: '상황 검색 · 기관 안내 · 브랜드 센터', en: 'Situation search · Agency directory · Brand center' },
+    image: '/assets/k00-project-card.svg', imagePresentation: 'brand',
+    imageAlt: { ko: 'K-00 국민공공 프로젝트 이름과 공공서비스 안내 설명', en: 'K-00 project mark and public-service directory description' },
     href: 'https://gov-links.pages.dev/',
     notes: [
       { title: { ko: '왜 만들었나요?', en: 'Why build it?' }, body: { ko: '어떤 일을 처리해야 하는지는 알아도 담당 기관 이름까지 알기는 어렵습니다. 전입신고나 실업급여처럼 사용자가 먼저 떠올리는 말에서 출발해 관련 기관과 안내를 찾을 수 있게 만들었습니다.', en: 'People often know what they need to do before they know which agency handles it. K-00 starts with familiar tasks, like reporting a change of address or looking for unemployment benefits, and points to the relevant agencies and guidance.' } },
@@ -162,7 +174,7 @@ export const selectedWorks: SelectedWork[] = [
     summary: { ko: 'RGB 조절과 컬러 피커, 팔레트 탐색, HEX·RGB 복사와 CSS·Tailwind 내보내기를 한곳에 모은 디자인 도구 웹 프로젝트.', en: 'A design tools web project bringing together RGB controls, a color picker, palette browsing, HEX and RGB copying, and CSS and Tailwind export.' },
     roles: { ko: '기획 · UI 디자인 · 웹 제작', en: 'Planning · UI design · Web building' },
     output: { ko: '컬러 피커 · 팔레트 · 디자인 도구', en: 'Color picker · Palettes · Design tools' },
-    image: '/assets/designpick.png', imageAlt: { ko: 'Design Pick 색상환과 디자인 도구 소개 커버', en: 'Design Pick cover featuring a color wheel and design tools' },
+    image: '/assets/designpick.webp', imageAlt: { ko: 'Design Pick 색상환과 디자인 도구 소개 커버', en: 'Design Pick cover featuring a color wheel and design tools' },
     href: 'https://designs.kro.kr',
     github: 'https://github.com/haroseo/Design-Pick',
     notes: [
@@ -185,7 +197,7 @@ export const selectedWorks: SelectedWork[] = [
 ];
 
 export const archiveWorks: { title: string; description: Copy; href?: string; category: WorkCategory }[] = [
-  { title: 'Cokform', category: 'development', description: { ko: '설문과 입력 폼을 만드는 웹 프로젝트 · 사업 중단', en: 'A web form building project · business stopped' }, href: 'https://cokform.pages.dev/' },
+  { title: 'Cokform', category: 'development', description: { ko: '폼 제작 프로젝트 · 사업 중단 후 기록으로 보관', en: 'Form-building project · archived after the business was discontinued' } },
 ];
 
 export const experiences = [
@@ -372,7 +384,7 @@ export const careerEntries: CareerEntry[] = [
       },
       {
         name: '로블갤러리',
-        logo: '/assets/roblox-gallery-logo.png',
+        logo: '/assets/roblox-gallery-logo.webp',
         field: { ko: '로블록스 에셋 무료 배포 서버', en: 'Free Roblox asset distribution server' },
         summary: { ko: '로블록스 이용자가 만든 에셋을 무료로 배포하는 서버를 운영했습니다.', en: 'Operated a server that freely distributed assets made by Roblox users.' },
         members: 800,

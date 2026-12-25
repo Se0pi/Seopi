@@ -34,7 +34,7 @@ test('filters combine category and case-insensitive, trimmed bilingual search', 
   assert.equal(filterWorks('all', 'no-such-work').length, 0);
 });
 test('work view keeps employment and clubs inside their selected categories', () => {
-  assert.deepEqual(profilePortfolioModule.getProfilePortfolioDisplayItems('all').map(item => item.id), ['designgraphy', 'one-to-z', 'packinapp', 'jobsearching', 'k-00', 'formulazip', 'planor', 'design-pick', 'naratmalsami', 'cokform']);
+  assert.deepEqual(profilePortfolioModule.getProfilePortfolioDisplayItems('all').map(item => item.id), ['nully-ai', 'designgraphy', 'one-to-z', 'packinapp', 'jobsearching', 'k-00', 'formulazip', 'planor', 'design-pick', 'naratmalsami', 'cokform']);
   assert.deepEqual(profilePortfolioModule.getProfilePortfolioDisplayItems('marketing').map(item => item.id), ['company-work']);
   assert.deepEqual(profilePortfolioModule.getProfilePortfolioDisplayItems('club').map(item => item.id), ['functionfactory']);
 });
@@ -146,7 +146,7 @@ test('career details include only verified experience and handed-over ventures',
   const ventures = entries.find(entry => entry.slug === 'business-operations').ventures;
   assert.deepEqual(ventures.map(venture => [venture.name, venture.members]), [['RoFolder', 800], ['Limited', 700], ['로블갤러리', 800]]);
   assert.ok(ventures.every(venture => /양도|인계/.test(venture.statusText.ko)));
-  assert.deepEqual(ventures.map(venture => venture.logo), ['/assets/rofolder-logo.png', '/assets/limited-logo.png', '/assets/roblox-gallery-logo.png']);
+  assert.deepEqual(ventures.map(venture => venture.logo), ['/assets/rofolder-logo.png', '/assets/limited-logo.png', '/assets/roblox-gallery-logo.webp']);
   assert.ok(ventures.every(venture => venture.status === 'former'));
   assert.match(ventures[0].summary.ko, /서버.*플랫폼/);
   assert.match(ventures[1].summary.ko, /모델링.*UI\/UX/);
@@ -171,9 +171,9 @@ test('career details include only verified experience and handed-over ventures',
   assert.equal(profilePortfolioItems.find(item => item.id === 'rofolder').href, '/career/business-operations');
   assert.deepEqual(
     ['rofolder', 'roblox-gallery', 'limited', 'company-work'].map(id => profilePortfolioItems.find(item => item.id === id).logo),
-    ['/assets/rofolder-logo.png', '/assets/roblox-gallery-logo.png', '/assets/limited-logo.png', '/assets/luxeret-logo.png'],
+    ['/assets/rofolder-logo.png', '/assets/roblox-gallery-logo.webp', '/assets/limited-logo.png', '/assets/luxeret-logo.png'],
   );
-  for (const file of ['rofolder-logo.png', 'roblox-gallery-logo.png', 'limited-logo.png', 'luxeret-logo.png']) {
+  for (const file of ['rofolder-logo.png', 'roblox-gallery-logo.webp', 'limited-logo.png', 'luxeret-logo.png']) {
     assert.equal(existsSync(new URL(`../public/assets/${file}`, import.meta.url)), true, `${file} should be served`);
   }
 });
@@ -220,10 +220,10 @@ test('ongoing project filter includes only explicitly ongoing project items', ()
   assert.deepEqual(filter(items, 'ongoing').map(item => item.id), ['active']);
 });
 
-test('Designgraphy, Packin and JobSearching are marked as ongoing projects', () => {
+test('Nully AI, Designgraphy, Packin and JobSearching are marked as ongoing projects', () => {
   const projects = profilePortfolioItems.filter(item => item.kind === 'project');
   assert.ok(projects.length > 0);
-  assert.deepEqual(projects.filter(item => item.projectStatus === 'ongoing').map(item => item.id), ['designgraphy', 'packinapp', 'jobsearching']);
+  assert.deepEqual(projects.filter(item => item.projectStatus === 'ongoing').map(item => item.id), ['nully-ai', 'designgraphy', 'packinapp', 'jobsearching']);
   assert.equal(projects.find(item => item.id === 'designgraphy').status.ko, '진행 중');
 });
 
@@ -273,17 +273,17 @@ test('career profile links open the relevant detail and keep the work tab active
   assert.match(workPage, /to="\/career"[\s\S]*?전체 보기/);
   assert.match(header, /getPrimaryNavigationPath\(currentPath\)/);
   const companyMetadata = getPageMetadata('/portfolio/company-work', 'ko');
-  assert.equal(companyMetadata.title, '회사 업무 | 서주원 | Brand Designer • Marketer • Developer');
+  assert.equal(companyMetadata.title, '회사 업무 | 서주원 | Seopi');
   assert.equal(companyMetadata.description, portfolioContent.careerEntries[0].summary.ko);
   assert.match(app, /const fromWorkTab = route\.page === 'career-detail' && route\.slug === 'company-work'/);
   assert.match(app, /fromWorkTab=\{fromWorkTab\}/);
   assert.equal(companyMetadata.socialTitle, '회사 업무 | 서주원');
   assert.ok(renderHead(companyMetadata).includes('property="og:title" content="회사 업무 | 서주원"'));
   assert.ok(renderHead(companyMetadata).includes('name="twitter:title" content="회사 업무 | 서주원"'));
-  assert.equal(SITE_NAME, '서주원 | Brand Designer • Marketer • Developer');
-  assert.equal(getSitePageTitle('/marketing', 'ko'), '마케팅 | 서주원 | Brand Designer • Marketer • Developer');
-  assert.equal(getSitePageTitle('/operations', 'ko'), '사업 운영 | 서주원 | Brand Designer • Marketer • Developer');
-  assert.equal(getSitePageTitle('/clubs', 'ko'), '동아리 | 서주원 | Brand Designer • Marketer • Developer');
+  assert.equal(SITE_NAME, '서주원 | Seopi');
+  assert.equal(getSitePageTitle('/marketing', 'ko'), '마케팅 | 서주원 | Seopi');
+  assert.equal(getSitePageTitle('/operations', 'ko'), '사업 운영 | 서주원 | Seopi');
+  assert.equal(getSitePageTitle('/clubs', 'ko'), '동아리 | 서주원 | Seopi');
 });
 
 test('career page index is directly reachable and lists the four categorized career details', () => {
@@ -348,7 +348,7 @@ test('header uses the personal logo lockup and highlights Portfolio on detail ro
 test('the shared navigation keeps the same dark identity across every tab', () => {
   const header = readFileSync(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(header, /isAboutSurface/);
-  assert.match(header, /bg-\[#090a0c\]\/95 text-white/);
+  assert.match(header, /bg-\[color:var\(--site-surface\)\]\/95 text-\[var\(--ink\)\]/);
   assert.match(header, /t\('서주원', 'Seo Juwon'\)/);
 });
 
@@ -371,11 +371,11 @@ test('home introduction uses the approved identity and original two-column compo
   const hero = readFileSync(new URL('../src/components/Hero.tsx', import.meta.url), 'utf8');
   const styles = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
   assert.match(hero, /서주원/);
-  assert.match(hero, /Brand Designer • Marketer • Developer/);
-  assert.match(hero, /juwon-mark\.png/);
+  assert.match(hero, /창업가/);
+  assert.match(hero, /juwon-mark\.svg/);
   assert.match(hero, /grid[^"]*lg:grid-cols/);
   assert.match(hero, /rounded-lg[^"]*bg-\[var\(--brand-accent\)\]/);
-  assert.match(styles, /#hero h1[^}]*color:\s*#fff/i);
+  assert.match(styles, /#hero h1[^}]*color:\s*var\(--ink\)/i);
   assert.doesNotMatch(hero, /Creative entrepreneur|portfolio-mark\.jpg|중학생|student/i);
   assert.match(hero, /<Link\s+to="\/portfolio"/);
   assert.match(hero, /<Link\s+to="\/career"/);
@@ -427,7 +427,7 @@ test('header wordmark uses the personal logo and the approved Creative entrepren
   assert.match(header, /juwon-mark\.svg/);
   assert.match(header, /className="sj-header-mark/);
   assert.doesNotMatch(header, /bg-\[#eef1f6\]|rounded-\[.*\] bg-/);
-  assert.match(header, /Creative entrepreneur/);
+  assert.match(header, /창업가/);
   assert.doesNotMatch(header, /t\('작업 기록', 'Work archive'\)/);
 });
 
@@ -453,17 +453,17 @@ test('about introduces the person without former affiliations, community metrics
   assert.match(timeline, /aboutGrowth\.map/);
   assert.match(timeline, /step\.phase\[language\]/);
   assert.match(timeline, /step\.tags\.map/);
-  assert.match(about, /SEOHARO/);
+  assert.match(about, /서주원/);
   assert.match(about, /포트폴리오 보기/);
   assert.match(about, /이야기 나누기/);
   assert.match(about, /lg:grid-cols/);
   assert.doesNotMatch(about, /juwon-mark\.png/);
   assert.ok(aboutIntro.ko.length > 150, 'the original intro should retain a substantial, personal introduction');
-  assert.match(aboutIntro.ko, /Seoharo/);
+  assert.match(aboutIntro.ko, /서주원입니다/);
   assert.match(JSON.stringify(aboutDisciplines), /SNS 마케팅/);
   assert.match(JSON.stringify(aboutDisciplines), /팀 리딩/);
   assert.equal(aboutPrinciple.ko, '생각을 시도하고, 현실로 만듭니다.');
-  assert.match(about, /bg-black/);
+  assert.match(about, /bg-\[var\(--site-surface\)\]/);
   const copy = JSON.stringify({ aboutIntro, aboutHeroIntro, aboutDisciplines, aboutGrowth, aboutPrinciple, aboutCapabilities });
   assert.doesNotMatch(copy, /룩세렛|LUXERET|RoFolder|Limited|로블갤러리|전 직장|전직|양도|중학생|middle school|1,200\+|30\+|8\+/i);
   assert.doesNotMatch(about, /<Communities|operatedVentures|venture\.members|경력과 역할|전 직장|LUXERET/);
@@ -518,9 +518,9 @@ test('contact page exposes only the three approved channels with safe destinatio
   assert.match(contact, /contactChannels\.map/);
   assert.match(contact, /target=\{external \? '_blank' : undefined\}/);
   assert.match(contact, /rel=\{external \? 'noopener noreferrer' : undefined\}/);
-  assert.match(contact, /bg-\[#090a0c\]/);
+  assert.match(contact, /var\(--site-surface\)/);
   assert.match(contact, /grid[\s\S]*?lg:grid-cols/);
-  assert.match(contact, /SEOHARO/);
+  assert.match(contact, /Seopi/);
   assert.match(contact, /contactChannels\.map/);
   assert.doesNotMatch(contact, /<form|phone|discord|instagram/i);
 });
@@ -528,7 +528,7 @@ test('contact page exposes only the three approved channels with safe destinatio
 test('LinkedIn-style work profile starts with the approved name and professional title', () => {
   const portfolioPage = readFileSync(new URL('../src/components/PortfolioPage.tsx', import.meta.url), 'utf8');
   assert.match(portfolioPage, /t\('서주원', 'Seo Juwon'\)/);
-  assert.match(portfolioPage, /Brand Designer · Marketer · Developer/);
+  assert.match(portfolioPage, /Entrepreneur/);
   assert.match(portfolioPage, /profile\.summary\[language\]/);
   assert.match(portfolioPage, /to="\/#about-growth"/);
   assert.match(portfolioPage, /juwon-mark\.svg/);
@@ -645,7 +645,7 @@ test('small-text colors retain WCAG AA contrast on their surfaces', () => {
 
 test('production metadata preserves approved page titles with a concise search name and no private details', () => {
   const html = renderHead(getPageMetadata('/', 'ko'));
-  const siteName = '서주원 | Brand Designer • Marketer • Developer';
+  const siteName = '서주원 | Seopi';
   assert.match(html, new RegExp(`<title>${siteName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<\\/title>`));
   assert.match(html, /<meta property="og:site_name" content="서주원"/);
   assert.ok(!/"worksFor"|"jobTitle"|discord\.gg|700\+|500\+/i.test(html));

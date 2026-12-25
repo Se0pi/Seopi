@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getPageMetadata } from '../src/data/siteSeo.ts';
+import { sharingIntroduction } from '../src/data/sharingIntroduction.ts';
 import { withAppRenderer } from './helpers/render-app.mjs';
 
 test('shared home links let readers open the complete greeting without replacing the existing introduction', async () => {
@@ -14,7 +15,8 @@ test('shared home links let readers open the complete greeting without replacing
       assert.equal((greeting.match(/<p\b/g) ?? []).length, 3);
       const sharing = getPageMetadata(path, 'ko');
       assert.ok(greeting.includes(sharing.socialTitle));
-      for (const paragraph of sharing.socialDescription.split('\n\n')) {
+      assert.ok(sharing.socialDescription.length >= 60 && sharing.socialDescription.length <= 120, 'Sharing metadata should stay concise');
+      for (const paragraph of sharingIntroduction.ko) {
         assert.ok(greeting.includes(paragraph), 'On-site readers must be able to read every sharing paragraph');
       }
       assert.match(greeting, /href="\/contact"/);

@@ -42,7 +42,7 @@ function Portfolio() {
   const pageKey = getPrimaryNavigationPath(currentPath) ?? currentPath;
 
   return (
-    <div className="min-h-screen bg-white text-[var(--ink)] flex flex-col justify-between"
+    <div className="min-h-screen bg-[var(--site-surface)] text-[var(--ink)] flex flex-col justify-between"
       onContextMenuCapture={preventImageCopy}
       onDragStartCapture={preventImageCopy}>
       <div>

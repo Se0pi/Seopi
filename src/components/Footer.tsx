@@ -9,7 +9,7 @@ import FooterContactLinks from './FooterContactLinks';
 const LICENSES = [
   { name: 'React', license: 'MIT', url: 'https://github.com/facebook/react/blob/main/LICENSE' },
   { name: 'Vite', license: 'MIT', url: 'https://github.com/vitejs/vite/blob/main/LICENSE' },
-  { name: 'Framer Motion', license: 'MIT', url: 'https://github.com/framer/motion/blob/main/LICENSE' },
+  { name: 'Framer Motion', license: 'MIT', url: 'https://github.com/motiondivision/motion/blob/main/LICENSE.md' },
   { name: 'Tailwind CSS', license: 'MIT', url: 'https://github.com/tailwindlabs/tailwindcss/blob/master/LICENSE' },
   { name: 'Lucide React', license: 'ISC', url: 'https://github.com/lucide-icons/lucide/blob/main/LICENSE' },
   { name: 'Pretendard', license: 'SIL OFL 1.1', url: 'https://github.com/orioncactus/pretendard/blob/main/LICENSE' },
@@ -21,7 +21,7 @@ export default function Footer({ originalAbout = false }: { originalAbout?: bool
   const { t } = useLanguage();
   if (originalAbout) return <AboutFooter />;
   return (
-    <footer className="border-t border-[var(--line)] bg-white text-[var(--muted-copy)]" role="contentinfo">
+    <footer className="border-t border-[var(--line)] bg-[var(--site-surface)] text-[var(--muted-copy)]" role="contentinfo">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10">
         <div className="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-start">
           <div>

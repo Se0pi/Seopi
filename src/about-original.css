@@ -83,3 +83,50 @@
   .about-original .about-community-card:hover { transform: none; }
   .about-original .growth-timeline__node, .about-original-primary, .about-original-secondary, .about-original .about-community-card { transition: none; }
 }
+
+/* The home, portfolio, career and contact pages share one warm light surface. */
+.about-original { color: var(--ink); background: var(--site-surface); }
+.about-original section.bg-black, .about-original footer.bg-black { background: var(--site-surface); }
+.about-original .text-white { color: var(--ink); }
+.about-original .text-zinc-200, .about-original .text-zinc-300 { color: var(--body-copy); }
+.about-original .text-zinc-400 { color: var(--muted-copy); }
+.about-original .border-zinc-900, .about-original .border-white\/10, .about-original .border-white\/15 { border-color: var(--line); }
+.about-original .divide-zinc-900, .about-original .divide-white\/15 { border-color: var(--line); }
+.about-original .bg-white\/5 { background: var(--brand-accent-soft); }
+.about-original .section-title { background: none; color: var(--ink); }
+.about-original-hero::before, .about-original #about-experience::before { background: none; }
+.about-original a:focus-visible { outline-color: var(--brand-accent); }
+.about-original .glass-card, .about-original .apple-widget { border-color: var(--line); background: #fff; box-shadow: 0 8px 24px rgba(32,43,60,.05); }
+.about-original .growth-timeline__rail { background: var(--line); }
+.about-original .growth-timeline__progress { background: var(--brand-accent); box-shadow: 0 0 8px color-mix(in srgb, var(--brand-accent) 22%, transparent); }
+.about-original .growth-timeline__node { border-color: var(--grey400); background: var(--site-surface); }
+.about-original .growth-timeline__item:hover .growth-timeline__node { border-color: var(--brand-accent); background: var(--brand-accent); box-shadow: 0 0 8px color-mix(in srgb, var(--brand-accent) 20%, transparent); }
+.about-original .growth-timeline__phase, .about-original .growth-timeline__work-link { color: var(--brand-accent); }
+.about-original .growth-timeline__meta-rule { background: var(--line); }
+.about-original .growth-timeline__tags, .about-original .growth-timeline__learning dt { color: var(--muted-copy); }
+.about-original .growth-timeline__title, .about-original .growth-timeline__card p { color: var(--body-copy); }
+.about-original .growth-timeline__learning { border-color: var(--line); }
+.about-original .growth-timeline__learning dd { color: var(--ink); }
+.about-original .growth-timeline__now { background: var(--brand-accent-soft); color: var(--brand-accent); }
+.about-original .growth-timeline__item--current .growth-timeline__node { border-color: var(--brand-accent); background: var(--brand-accent); }
+.about-original .growth-timeline__item--current .growth-timeline__card { border-color: color-mix(in srgb, var(--brand-accent) 25%, var(--line)); }
+.about-original .growth-timeline__work-link:hover { color: var(--brand-accent-hover); }
+.about-original .about-community-card:hover { border-color: var(--grey400); }
+.about-original .about-work-image--brand { background: #fff; }
+.about-work-grid { grid-template-columns: 1fr; }
+.brand-history__list { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 0; padding: 0; list-style: none; }
+.brand-history__item { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.brand-history__item figure { margin: 0; }
+.brand-history__art { display: grid; aspect-ratio: 1; place-items: center; overflow: hidden; background: #f5f4f0; }
+.brand-history__art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-history__item figcaption { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 3px 10px; border-top: 1px solid var(--line); padding: 16px; }
+.brand-history__number { color: var(--brand-accent); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.brand-history__item h3 { margin: 0; color: var(--ink); font-size: 17px; font-weight: 700; }
+.brand-history__item p { grid-column: 2; margin: 0; color: var(--muted-copy); font-size: 13px; line-height: 1.6; }
+@media (min-width: 640px) {
+  .about-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-history__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .about-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

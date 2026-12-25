@@ -14,7 +14,7 @@ test('only real detail pages and canonical equivalents are indexable', () => {
   assert.equal(getPageMetadata('/career/not-real', 'ko').canonicalUrl, null);
   for (const bad of ['//evil.example/a', '/../../escape', '/x\\y', '/%2e%2e/escape', '/x?y']) assert.equal(resolvePublicPage(bad), null);
   assert.deepEqual(publicPages.filter(p => p.indexable).map(p => p.path), [
-    '/', '/portfolio/', '/contact/', '/career/', '/portfolio/designgraphy/', '/portfolio/one-to-z/', '/portfolio/packinapp/', '/portfolio/jobsearching/', '/portfolio/k-00/', '/portfolio/formulazip/', '/portfolio/planor/',
+    '/', '/portfolio/', '/contact/', '/career/', '/portfolio/nully-ai/', '/portfolio/designgraphy/', '/portfolio/one-to-z/', '/portfolio/packinapp/', '/portfolio/jobsearching/', '/portfolio/k-00/', '/portfolio/formulazip/', '/portfolio/planor/',
     '/portfolio/design-pick/', '/portfolio/naratmalsami/', '/portfolio/company-work/',
     '/career/freelance-design/', '/career/business-operations/', '/career/function-factory/',
   ]);
@@ -23,10 +23,10 @@ test('only real detail pages and canonical equivalents are indexable', () => {
 
 test('metadata describes approved identity without inferring private facts', () => {
   const about = getPageMetadata('/', 'ko');
-  assert.match(about.description, /서주원\(Seoharo\).*공식집.*K-00/);
+  assert.match(about.description, /서주원\(Seopi\).*Nully AI.*디자인그래피.*Design Pick/);
   const person = about.structuredData['@graph'].find(item => item['@type'] === 'Person');
   assert.equal(person.name, '서주원');
-  assert.deepEqual(person.alternateName, ['Seoharo', 'Seo Juwon']);
+  assert.deepEqual(person.alternateName, ['Seopi', 'Seo Juwon']);
   assert.equal(person.description, aboutHeroIntro.ko);
   assert.equal(person.mainEntityOfPage['@id'], 'https://seoharo.kro.kr/#page');
   const profile = about.structuredData['@graph'].find(item => item['@type'] === 'ProfilePage');
@@ -38,17 +38,17 @@ test('metadata describes approved identity without inferring private facts', () 
   assert.equal(getPageMetadata('/portfolio/planor/', 'ko').canonicalUrl, 'https://seoharo.kro.kr/portfolio/planor/');
 });
 
-test('search engines receive a concise site identity with public-name and domain fallbacks', () => {
+test('search engines receive the refreshed Seopi site identity', () => {
   for (const language of ['ko', 'en']) {
     for (const page of publicPages.filter(page => page.indexable)) {
       const metadata = getPageMetadata(page.path, language);
       const websites = metadata.structuredData['@graph'].filter(item => item['@type'] === 'WebSite');
       assert.equal(websites.length, 1);
       assert.equal(websites[0].name, '서주원');
-      assert.deepEqual(websites[0].alternateName, ['Seoharo', 'seoharo.kro.kr']);
+      assert.deepEqual(websites[0].alternateName, ['Seopi', 'Seo Juwon']);
       assert.equal(websites[0].url, 'https://seoharo.kro.kr/');
     }
-    assert.equal(getPageMetadata('/', language).title, '서주원 | Brand Designer • Marketer • Developer');
+    assert.equal(getPageMetadata('/', language).title, '서주원 | Seopi');
   }
 });
 

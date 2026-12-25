@@ -34,10 +34,10 @@ test('initial HTML publishes the short search name without changing the browser 
   const metadata = getPageMetadata('/', 'ko');
   const head = renderHead(metadata);
   assert.ok(head.includes('<meta property="og:site_name" content="서주원" />'));
-  assert.ok(head.includes('<title>서주원 | Brand Designer • Marketer • Developer</title>'));
+  assert.ok(head.includes('<title>서주원 | Seopi</title>'));
   assert.equal((head.match(/property="og:site_name"/g) ?? []).length, 1);
   const template = '<html lang="ko"><head><!--site-head--></head><body><div id="root"><!--app-html--></div><!--site-bootstrap--></body></html>';
-  const body = '<h1>SEOHARO</h1><p>Seoharo라는 이름으로 활동해 온 서주원입니다.</p>';
+  const body = '<h1>서주원</h1><p>Seopi입니다.</p>';
   const rendered = renderHtml(template, { html: body, metadata, bootstrap: { initialPath: '/', initialLanguage: 'ko', prerendered: true } });
   assert.ok(rendered.includes(`<div id="root">${body}</div>`));
 });

@@ -11,4 +11,20 @@ export default defineConfig(({ isSsrBuild }) => ({
   }] : [])],
   base: '/',
   publicDir: isSsrBuild ? false : 'public',
+  ...(!isSsrBuild ? {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            minSize: 20_000,
+            groups: [
+              { name: 'framework', test: /node_modules[\\/](?:react|react-dom|scheduler)[\\/]/, priority: 2 },
+              { name: 'motion', test: /node_modules[\\/](?:framer-motion|motion-dom|motion-utils)[\\/]/, priority: 2 },
+              { name: 'vendor', test: /node_modules[\\/]/, minSize: 20_000 },
+            ],
+          },
+        },
+      },
+    },
+  } : {}),
 }))

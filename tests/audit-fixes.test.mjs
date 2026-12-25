@@ -96,7 +96,7 @@ test('the public greeting is searchable and opens the full introduction', () => 
 });
 
 test('searching the owner name prioritizes the introduction over contact links', () => {
-  for (const query of ['Seoharo', '서주원']) {
+  for (const query of ['Seopi', '서주원']) {
     assert.equal(searchSiteContent(buildSiteSearchIndex(), query)[0]?.id, 'about:overview', query);
   }
 });
