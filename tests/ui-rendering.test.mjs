@@ -149,6 +149,17 @@ test('rendered design images have real local assets, accurate dimensions and sea
   }
 });
 
+test('F(x) Factory club detail lists the four achievements in Korean and English', () => {
+  const ko = renderPage('/career/function-factory');
+  const en = renderPage('/career/function-factory', 'en');
+  for (const item of ['파이썬 교육', '자가학습 AI 시연', '디자인 기초 및 브랜딩 교육', '3D 모델링 기초 교육']) assert.ok(ko.includes(item), item);
+  for (const item of ['Python education', 'Self-learning AI demonstration', 'Design fundamentals &amp; branding education', '3D modeling fundamentals education']) assert.ok(en.includes(item), item);
+  assert.match(ko, /<h2[^>]*>성과<\/h2>/);
+  assert.match(en, /<h2[^>]*>Achievements<\/h2>/);
+  assert.ok(ko.includes('활동 종료'));
+  assert.ok(en.includes('Activity ended'));
+});
+
 test('design work links to both source-backed design cases without claiming client deliveries', () => {
   const main = renderPage('/career/freelance-design');
   assert.match(main, /href="\/portfolio\/one-to-z"/);
