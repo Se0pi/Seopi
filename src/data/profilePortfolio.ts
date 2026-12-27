@@ -155,11 +155,11 @@ export const profilePortfolioItems: ProfilePortfolioItem[] = [
     title: { ko: 'F(x) Factory', en: 'F(x) Factory' },
     subtitle: { ko: '학교 IT 동아리 운영', en: 'School IT club operations' },
     description: {
-      ko: '학교 IT 동아리 F(x) Factory를 운영하고 있습니다.',
-      en: 'I operate F(x) Factory, a school IT club.',
+      ko: '학교 IT 동아리 F(x) Factory를 운영했습니다.',
+      en: 'I operated F(x) Factory, a school IT club.',
     },
     tags: [{ ko: 'IT 동아리', en: 'IT club' }, { ko: '운영', en: 'Operations' }],
-    status: { ko: '운영 중', en: 'Ongoing' },
+    status: { ko: '활동 종료', en: 'Activity ended' },
     href: '/career/function-factory',
   },
   {
