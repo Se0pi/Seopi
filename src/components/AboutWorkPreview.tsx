@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { selectedWorks } from '../data/portfolioContent';
+import { imagePreviewAssets } from '../data/imagePreviewAssets';
 import { Link } from './router';
 import { useLanguage } from './LanguageContext';
 import AboutReveal from './AboutReveal';
@@ -24,19 +25,22 @@ export default function AboutWorkPreview() {
           </Link>
         </AboutReveal>
         <div className="about-work-grid mt-8">
-          {previewWorks.map((work) => (
-            <Link key={work.slug} to={`/portfolio/${work.slug}`} className="about-work-link group block min-w-0 rounded-lg">
-              <div className={`about-work-image${work.imagePresentation === 'brand' ? ' about-work-image--brand' : ''} overflow-hidden rounded-lg border border-white/10 bg-zinc-950`}>
-                {work.image ? <img src={work.image} alt={work.imageAlt?.[language] ?? work.title} loading="lazy" decoding="async" draggable={false} /> : <div className="grid aspect-[16/10] place-items-center bg-[#f4f5f7] text-2xl font-bold text-[#26334a]">Nully AI</div>}
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-bold text-white">{work.title}</h3>
-                <ArrowRight size={18} className="text-zinc-400 transition-colors group-hover:text-white" aria-hidden="true" />
-              </div>
-              <p className="mt-1.5 text-sm leading-6 text-zinc-400">{work.roles[language]}</p>
-              <p className="mt-2 text-xs font-semibold text-zinc-300">{work.projectStatus === 'ongoing' ? t('진행 중 · 프로젝트 보기', 'In development · View project') : t('프로토타입 · 작업 과정 보기', 'Prototype · Explore the process')}</p>
-            </Link>
-          ))}
+          {previewWorks.map((work) => {
+            const preview = Object.values(imagePreviewAssets).find((asset) => asset.image === work.image);
+            return (
+              <Link key={work.slug} to={`/portfolio/${work.slug}`} className="about-work-link group block min-w-0 rounded-lg">
+                <div className={`about-work-image${work.imagePresentation === 'brand' ? ' about-work-image--brand' : ''} overflow-hidden rounded-lg border border-white/10 bg-zinc-950`}>
+                  {work.image ? <img src={work.image} alt={work.imageAlt?.[language] ?? work.title} width={preview?.width ?? 1024} height={preview?.height ?? 1024} loading="lazy" decoding="async" draggable={false} /> : <div className="grid aspect-[16/10] place-items-center bg-[#f4f5f7] text-2xl font-bold text-[#26334a]">Nully AI</div>}
+                </div>
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-bold text-white">{work.title}</h3>
+                  <ArrowRight size={18} className="text-zinc-400 transition-colors group-hover:text-white" aria-hidden="true" />
+                </div>
+                <p className="mt-1.5 text-sm leading-6 text-zinc-400">{work.roles[language]}</p>
+                <p className="mt-2 text-xs font-semibold text-zinc-300">{work.projectStatus === 'ongoing' ? t('진행 중 · 프로젝트 보기', 'In development · View project') : t('프로토타입 · 작업 과정 보기', 'Prototype · Explore the process')}</p>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
