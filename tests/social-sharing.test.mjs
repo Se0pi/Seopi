@@ -107,7 +107,7 @@ test('Seopi brand assets include a small-detail favicon, touch icon and correcte
     assert.ok((await readFile(new URL(`../public/assets/${file}`, import.meta.url))).length < 100_000);
   }
   const llms = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8');
-  assert.match(llms, /Nully AI: 개발 중인 개인 AI 프로젝트/);
+  assert.match(llms, /\[Nully AI\]\(https:\/\/seoharo\.kro\.kr\/portfolio\/nully-ai\/\): 개발 중인 개인 AI 프로젝트/);
   assert.doesNotMatch(llms, /중학생/);
   assert.match(llms, /학교명, 나이, 거주지 등 비공개 신상 정보는 제공하지 않습니다/);
 });

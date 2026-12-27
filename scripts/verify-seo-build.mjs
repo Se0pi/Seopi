@@ -103,7 +103,7 @@ export async function verifySeoBuild(outputDirectory) {
     if (page.path === '/portfolio/company-work/') requireCheck(main.includes('LUXERET') && main.includes('Knowly'), 'Missing company contributions');
     if (page.path === '/career/business-operations/') for (const name of ['RoFolder', 'Limited', '로블갤러리']) requireCheck(main.includes(name), 'Missing business record');
   }
-  requireCheck((await readFile(resolve(root, 'llms.txt'), 'utf8')).includes('Nully AI: 개발 중인 개인 AI 프로젝트'), 'Missing public llms.txt project summary');
+  requireCheck((await readFile(resolve(root, 'llms.txt'), 'utf8')).includes('[Nully AI](https://seoharo.kro.kr/portfolio/nully-ai/): 개발 중인 개인 AI 프로젝트'), 'Missing public llms.txt project summary');
   const pages = publicPages.filter(page => page.indexable).length;
   const aliases = publicPages.length - pages;
   requireCheck(descriptions.size === pages, 'Canonical descriptions must be distinct');

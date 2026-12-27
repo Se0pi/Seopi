@@ -11,6 +11,7 @@ import { Link, useRouter } from './router';
 import ReturnNavigation from './ReturnNavigation';
 import { useLanguage } from './LanguageContext';
 import { getContributionAnchor, getVentureAnchor } from '../data/careerAnchors';
+import { getImageDimensions } from '../data/imageDimensions';
 
 interface CareerPageProps {
   slug?: string;
@@ -94,7 +95,7 @@ export default function CareerPage({ slug, fromWorkTab = false, initialGroup }: 
         <header className="mt-7 rounded-2xl border border-[var(--career-line)] bg-[var(--career-surface)] p-5 sm:p-8">
           <div className="flex items-start gap-4 sm:gap-6">
             {entry.logo && <span className="size-14 shrink-0 overflow-hidden rounded-xl border border-[var(--line)] bg-white sm:size-20">
-              <img src={entry.logo} alt="" aria-hidden="true" className={`size-full object-contain ${entry.slug === 'company-work' ? 'scale-[1.65]' : 'p-1.5'}`} draggable={false} />
+              <img src={entry.logo} alt="" aria-hidden="true" {...getImageDimensions(entry.logo)} className={`size-full object-contain ${entry.slug === 'company-work' ? 'scale-[1.65]' : 'p-1.5'}`} draggable={false} />
             </span>}
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[var(--brand-accent)]">{t('경력 상세', 'Career details')}</p>
@@ -214,7 +215,7 @@ export default function CareerPage({ slug, fromWorkTab = false, initialGroup }: 
                 <article id={getVentureAnchor(venture.name)} tabIndex={-1} key={venture.name} className="scroll-mt-20 py-5 sm:py-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
-                      <img src={venture.logo} alt="" aria-hidden="true" className="size-12 shrink-0 rounded-lg border border-[var(--line)] bg-white object-contain p-1" draggable={false} />
+                      <img src={venture.logo} alt="" aria-hidden="true" {...getImageDimensions(venture.logo)} className="size-12 shrink-0 rounded-lg border border-[var(--line)] bg-white object-contain p-1" draggable={false} />
                       <div className="min-w-0">
                         <h3 className="text-lg font-bold text-[var(--ink)] sm:text-xl">{venture.name}</h3>
                         <p className="mt-1 text-sm font-semibold text-[var(--brand-accent)]">{venture.field[language]}</p>

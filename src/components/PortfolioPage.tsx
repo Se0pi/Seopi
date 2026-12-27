@@ -15,6 +15,7 @@ import { Link, useRouter } from './router';
 import { useSearch } from './SearchContext';
 import { ProjectCover } from './portfolio/ProjectCover';
 import { getFilterHeightReserve } from '../lib/filterScroll';
+import { getImageDimensions } from '../data/imageDimensions';
 
 const categoryLabels: Record<ProfileCategory, { ko: string; en: string }> = {
   brand: { ko: '디자인', en: 'Design' },
@@ -84,7 +85,7 @@ export default function PortfolioPage({ focusSection }: { focusSection?: 'experi
               </div>
               <div className="relative px-4 pb-5 pt-4 sm:px-6 sm:pb-6">
                 <span className="absolute -top-11 left-4 block size-[76px] overflow-hidden rounded-xl border-4 border-white bg-[#eef1f6] shadow-sm sm:left-6 sm:size-[84px]">
-                  <img src="/assets/juwon-mark.svg" alt={t('서주원 개인 로고', 'Seo Juwon personal logo')} className="absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 object-contain" draggable={false} />
+                  <img src="/assets/juwon-mark.svg" alt={t('서주원 개인 로고', 'Seo Juwon personal logo')} {...getImageDimensions('/assets/juwon-mark.svg')} className="absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 object-contain" draggable={false} />
                 </span>
                 <div className="pt-10">
                   <p className="text-sm font-semibold text-[var(--muted-copy)]">{t('프로필', 'Profile')}</p>
@@ -123,7 +124,7 @@ export default function PortfolioPage({ focusSection }: { focusSection?: 'experi
                   <li key={entry.slug} className="py-4 first:pt-3 last:pb-0">
                     <article>
                       <div className="flex items-start gap-3">
-                        {entry.logo && <img src={entry.logo} alt="" aria-hidden="true" className="size-11 shrink-0 rounded-lg border border-[#e7eaf0] bg-white object-contain p-1" draggable={false} />}
+                        {entry.logo && <img src={entry.logo} alt="" aria-hidden="true" {...getImageDimensions(entry.logo)} className="size-11 shrink-0 rounded-lg border border-[#e7eaf0] bg-white object-contain p-1" draggable={false} />}
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                             <div className="min-w-0">
@@ -213,7 +214,7 @@ export default function PortfolioPage({ focusSection }: { focusSection?: 'experi
                     <article className="flex flex-col gap-3 py-4 first:pt-4 last:pb-0 sm:flex-row">
                       {item.logo ? (
                         <span className="relative block size-[76px] shrink-0 overflow-hidden rounded-lg border border-[#e7eaf0] bg-white sm:size-[88px]">
-                          <img src={item.logo} alt={t(`${item.title.ko} 로고`, `${item.title.en} logo`)} className="size-full object-contain p-1.5" draggable={false} />
+                          <img src={item.logo} alt={t(`${item.title.ko} 로고`, `${item.title.en} logo`)} {...getImageDimensions(item.logo)} className="size-full object-contain p-1.5" draggable={false} />
                         </span>
                       ) : item.id === 'planor' || item.id === 'naratmalsami' ? (
                         <span className="block h-[160px] w-full shrink-0 overflow-hidden rounded-lg border border-[#e7eaf0] sm:h-[76px] sm:w-[132px]">
