@@ -400,8 +400,8 @@ export const careerEntries: CareerEntry[] = [
     organization: { ko: 'F(x) Factory', en: 'F(x) Factory' },
     role: { ko: '학교 IT 동아리 운영', en: 'School IT club operations' },
     summary: {
-      ko: '학교 IT 동아리 F(x) Factory를 운영하고 있습니다.',
-      en: 'I operate F(x) Factory, a school IT club.',
+      ko: '학교 IT 동아리 F(x) Factory를 운영했습니다.',
+      en: 'I operated F(x) Factory, a school IT club.',
     },
     responsibilities: [
       { ko: 'F(x) Factory 운영', en: 'Operating F(x) Factory' },
@@ -410,8 +410,8 @@ export const careerEntries: CareerEntry[] = [
       { ko: 'IT 동아리 운영', en: 'IT club operations' },
       { ko: '팀 리딩', en: 'Team leadership' },
     ],
-    status: 'current',
-    statusText: { ko: '운영 중', en: 'Operating' },
+    status: 'former',
+    statusText: { ko: '활동 종료', en: 'Activity ended' },
   },
 ];
 

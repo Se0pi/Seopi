@@ -139,7 +139,7 @@ test('career details include only verified experience and handed-over ventures',
   assert.equal(club.group, 'club');
   assert.equal(club.title.ko, '동아리');
   assert.equal(club.organization.ko, 'F(x) Factory');
-  assert.equal(club.statusText.ko, '운영 중');
+  assert.equal(club.statusText.ko, '활동 종료');
   assert.equal(entries.find(entry => entry.slug === 'freelance-design').statusText.ko, '프리랜서 활동');
   assert.equal(entries.find(entry => entry.slug === 'business-operations').statusText.ko, '양도 후 운영에서 물러남');
   assert.match(club.summary.ko, /IT 동아리/);
@@ -155,7 +155,7 @@ test('career details include only verified experience and handed-over ventures',
   assert.equal(clubItem.kind, 'experience');
   assert.equal(clubItem.category, 'club');
   assert.equal(clubItem.title.ko, 'F(x) Factory');
-  assert.equal(clubItem.status.ko, '운영 중');
+  assert.equal(clubItem.status.ko, '활동 종료');
   assert.equal(profilePortfolioItems.find(item => item.id === 'roblox-gallery').status.ko, '양도 후 운영에서 물러남');
   assert.deepEqual(filterProfilePortfolioItems('club').map(item => item.id), ['functionfactory']);
   assert.deepEqual(profileCategoryTabs.map(tab => [tab.path, tab.label.ko]), [
@@ -186,7 +186,7 @@ test('career categories are ordered for the four-row index', () => {
     ['club', '동아리'],
   ]);
   assert.deepEqual(portfolioContent.careerEntries.map(entry => entry.statusText.ko), [
-    '전 직장', '프리랜서 활동', '양도 후 운영에서 물러남', '운영 중',
+    '전 직장', '프리랜서 활동', '양도 후 운영에서 물러남', '활동 종료',
   ]);
   assert.deepEqual(portfolioContent.careerEntries.map(entry => entry.organization?.ko ?? null), [
     'LUXERET', null, null, 'F(x) Factory',
