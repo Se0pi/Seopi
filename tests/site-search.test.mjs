@@ -57,6 +57,7 @@ test('site search finds bilingual content, trims and ignores case, and handles e
   assert.ok(searchSiteContent(entries, 'Knowly AI').some(entry => entry.id === 'contribution:company-work:1'));
   assert.ok(searchSiteContent(entries, 'team leadership').some(entry => entry.title.en === 'Team leadership'));
   assert.ok(searchSiteContent(entries, 'seoharo0111@gmail.com').some(entry => entry.id === 'contact:email'));
+  assert.ok(searchSiteContent(entries, '파이썬 교육').some(entry => entry.id === 'career:function-factory'));
   assert.equal(searchSiteContent(entries, 'SNS 마케팅')[0].id, 'contribution:company-work:0', 'specific title matches should rank before broader About copy');
   assert.equal(searchSiteContent(entries, 'RoFolder')[0].id, 'venture:business-operations:rofolder', 'an exact venture match should rank before a mention in a summary');
   assert.deepEqual(searchSiteContent(entries, '   '), []);

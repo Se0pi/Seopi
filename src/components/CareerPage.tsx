@@ -130,6 +130,15 @@ export default function CareerPage({ slug, fromWorkTab = false, initialGroup }: 
           </ul>
         </div>}
 
+        {entry.achievements && entry.achievements.length > 0 && <div className="mt-12 grid gap-10 border-t border-[var(--line)] pt-8 sm:mt-16 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-12">
+          <h2 className="text-base font-bold text-[var(--ink)]">{t('성과', 'Achievements')}</h2>
+          <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {entry.achievements.map((achievement) => (
+              <li key={achievement.ko} className="py-4 text-base leading-7 text-[var(--body-copy)]">{achievement[language]}</li>
+            ))}
+          </ul>
+        </div>}
+
         {entry.contributions && (
           <section className="mt-12 grid gap-8 border-t border-[var(--line)] pt-8 sm:mt-16 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-12" aria-labelledby="career-contributions-heading">
             <div>

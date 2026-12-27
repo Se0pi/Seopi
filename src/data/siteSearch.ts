@@ -106,6 +106,7 @@ export function buildSiteSearchIndex(): SiteSearchEntry[] {
         ...(entry.organization ? [entry.organization] : []),
         entry.role,
         ...entry.responsibilities,
+        ...(entry.achievements ?? []),
         ...(entry.areas ?? []),
         entry.statusText,
         ...(entry.members ? [sameCopy(`${entry.members} members`), sameCopy(`${entry.members}명`)] : []),

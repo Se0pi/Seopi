@@ -140,6 +140,8 @@ test('career details include only verified experience and handed-over ventures',
   assert.equal(club.title.ko, '동아리');
   assert.equal(club.organization.ko, 'F(x) Factory');
   assert.equal(club.statusText.ko, '활동 종료');
+  assert.deepEqual(club.achievements.map(item => item.ko), ['파이썬 교육', '자가학습 AI 시연', '디자인 기초 및 브랜딩 교육', '3D 모델링 기초 교육']);
+  assert.deepEqual(club.achievements.map(item => item.en), ['Python education', 'Self-learning AI demonstration', 'Design fundamentals & branding education', '3D modeling fundamentals education']);
   assert.equal(entries.find(entry => entry.slug === 'freelance-design').statusText.ko, '프리랜서 활동');
   assert.equal(entries.find(entry => entry.slug === 'business-operations').statusText.ko, '양도 후 운영에서 물러남');
   assert.match(club.summary.ko, /IT 동아리/);

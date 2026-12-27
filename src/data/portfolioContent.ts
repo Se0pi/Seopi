@@ -253,6 +253,7 @@ export interface CareerEntry {
   summary: Copy;
   members?: number;
   responsibilities: Copy[];
+  achievements?: Copy[];
   contributions?: CareerContribution[];
   areas?: Copy[];
   areasHeading?: Copy;
@@ -405,6 +406,12 @@ export const careerEntries: CareerEntry[] = [
     },
     responsibilities: [
       { ko: 'F(x) Factory 운영', en: 'Operating F(x) Factory' },
+    ],
+    achievements: [
+      { ko: '파이썬 교육', en: 'Python education' },
+      { ko: '자가학습 AI 시연', en: 'Self-learning AI demonstration' },
+      { ko: '디자인 기초 및 브랜딩 교육', en: 'Design fundamentals & branding education' },
+      { ko: '3D 모델링 기초 교육', en: '3D modeling fundamentals education' },
     ],
     areas: [
       { ko: 'IT 동아리 운영', en: 'IT club operations' },
